@@ -89,18 +89,36 @@ gasto.groupby("MES_EJE")["MONTO_DEVENGADO"].sum()
 mef.summary(gasto)               # columnas, tipos, vacíos, valores únicos, mínimos y máximos
 mef.changes(url)                 # qué se cambió y en cuántas filas
 mef.read(url, raw=True)          # el archivo tal cual, todas las columnas como texto
+mef.read(url, clean_text=True)   # además, limpieza básica del texto
 mef.read(url, backend="polars")  # DataFrame de Polars
 ```
 
 | función | devuelve |
 |---|---|
-| `read(source, *, columns=None, filters=None, raw=False, backend="pandas")` | DataFrame de pandas, o de Polars con `backend="polars"` |
+| `read(source, *, columns=None, filters=None, raw=False, blanks_as_null=True, clean_text=False, backend="pandas")` | DataFrame de pandas, o de Polars con `backend="polars"` |
 | `summary(data)` | DataFrame con una fila por columna; acepta un DataFrame o una URL |
 | `changes(source)` | DataFrame con una fila por cambio: columna, regla, filas afectadas y descripción |
 
 - `source` es una URL del MEF o la ruta a un CSV local.
 - `filters` acepta un valor (`{"MES_EJE": 12}`) o una lista de valores (`{"MES_EJE": [1, 2, 3]}`) por columna; las filas deben cumplir todas las condiciones.
 - Si una tabla no va a entrar en la memoria del equipo, `read` lo avisa antes de cargarla y sugiere usar `columns` o `filters`.
+
+### Qué cambia `read` en los datos del MEF
+
+El paquete corrige lo que impide leer bien los datos y no toca el contenido del texto salvo que se pida. Cada cambio aparece en `mef.changes(url)` con el número de filas afectadas.
+
+| regla | qué hace | cómo controlarla |
+|---|---|---|
+| formato | UTF-8, separado por comas y entre comillas. Tolera comillas sin escapar dentro de un valor | `raw=True` lo deja todo como texto |
+| códigos | `SECTOR`, `PLIEGO`, `META`, ubigeos, `TIPO_RECURSO` y demás códigos se leen como texto, con sus ceros a la izquierda y sus letras. No se rellenan | `raw=True` |
+| montos | `MONTO_*`, `MARCO_PRESUPUESTAL` y `SALDO_EJECUCION` como número decimal (`float64`) | `raw=True` |
+| años y meses | `ANO_EJE` y `MES_EJE` como enteros. `MES_EJE = 0` es el registro anual | `raw=True` |
+| fechas | `FECHA_*` como fecha (día/mes/año) | `raw=True` |
+| columnas sin regla | Como número solo si todos sus valores son números sin ceros a la izquierda; si no, como texto | `raw=True` |
+| vacíos | `""` y `" "` pasan a nulo | `blanks_as_null=False` los conserva |
+| texto | Apagada por defecto. Quita espacios al inicio y al final y cambia el espacio duro (`\xa0`) por uno normal | `clean_text=True` la activa |
+
+Problemas conocidos del origen que el paquete no corrige: `Ñ` publicada como `¥` en algunos nombres (`BA¥OS DEL INCA`) y códigos con relleno `"0"` donde falta el dato.
 
 ### Caché
 
