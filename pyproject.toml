@@ -1,6 +1,6 @@
 [project]
 name = "perudatos"
-version = "0.0.0"
+version = "0.1.0"
 description = "Lectura eficiente y normalización de archivos de fuentes específicas de datos del Estado peruano."
 readme = "README.md"
 license = "MIT"
@@ -14,7 +14,7 @@ dependencies = [
     "tqdm>=4.66",
 ]
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
     "Natural Language :: Spanish",
     "Programming Language :: Python :: 3",
