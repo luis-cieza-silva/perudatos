@@ -76,7 +76,7 @@ Por definir: el tipo de DataFrame que devuelve `leer`, el formato del reporte y 
 | área | elección |
 |---|---|
 | lenguaje | Python |
-| motor de lectura | por definir entre pandas, Polars, DuckDB y PySpark, según el benchmark |
+| motor de lectura | Polars |
 | caché | Apache Parquet |
 | entorno y empaquetado | uv |
 | lint y formato | Ruff |
@@ -85,7 +85,42 @@ Por definir: el tipo de DataFrame que devuelve `leer`, el formato del reporte y 
 
 ## Benchmark
 
-La carpeta `benchmark/` contendrá una comparación reproducible de pandas, Polars, DuckDB y PySpark leyendo los mismos CSV: tiempo, memoria máxima y si cada motor lee el archivo correctamente sin ajustes. Los resultados y la máquina usada se publicarán aquí.
+`benchmark/` compara pandas, pandas con `engine="pyarrow"`, Polars, DuckDB y PySpark leyendo los mismos CSV del MEF. Mide el tiempo, la memoria máxima (RSS del árbol de procesos) y si la lectura es correcta: filas, columnas, ceros a la izquierda y códigos alfanuméricos. Cada medición corre en un proceso aparte y se reporta la mediana de 3 repeticiones.
+
+Escenarios:
+
+- **A. Lectura por defecto:** cada motor infiere los tipos.
+- **B. Lectura con esquema:** montos como decimal, año y mes como entero y el resto como texto.
+- **C. CSV a Parquet:** el paso que crea el caché.
+- **D. Consulta sobre Parquet:** suma de `MONTO_DEVENGADO` por grupo.
+
+Máquina: Apple M5 Pro, 15 núcleos, 24 GB de RAM, Python 3.12. Versiones: pandas 3.1, pyarrow 26.0, Polars 2.2, DuckDB 2.0 y PySpark 4.3. El detalle está en `benchmark/resultados/`.
+
+### Resultados con `2023-Gasto.csv` (9.1 GB, 10 741 794 filas, 63 columnas)
+
+| motor | B: con esquema | C: CSV a Parquet | Parquet resultante | D: consulta |
+|---|---|---|---|---|
+| pandas | 52.2 s · 12.6 GB | 62.1 s · 13.2 GB | 475 MB | 0.20 s |
+| pandas (pyarrow) | 32.9 s · 11.4 GB | 38.5 s · 15.8 GB | 475 MB | 0.19 s |
+| Polars | 4.7 s · 9.9 GB | 2.2 s · 2.1 GB | 328 MB | 0.01 s |
+| DuckDB | 3.7 s · 9.1 GB | 4.3 s · 6.2 GB | 439 MB | 0.02 s |
+| PySpark | 14.0 s · 6.5 GB | 13.1 s · 5.9 GB | 443 MB | 1.88 s |
+
+Tiempo de la operación y memoria máxima. No incluye el arranque del motor, que es de 2 s en PySpark y de menos de 0.3 s en el resto.
+
+### Qué muestran
+
+- **Sin esquema, ningún motor lee bien los CSV del MEF.** pandas infiere `object` y entero de forma mixta y deja 5 853 códigos con ceros a la izquierda de 1 715 302. Polars infiere `TIPO_RECURSO` como entero y falla al encontrar letras. DuckDB falla con un error de conversión en la línea 2 517 854 y, en otro archivo, detecta mal el separador por las comillas sin escapar. PySpark lee todo como texto. Por eso `perudatos` declara el esquema de cada fuente en lugar de inferirlo.
+- **Con esquema, Polars y DuckDB son entre 7 y 14 veces más rápidos que pandas.** Los cinco motores leen las mismas filas y dan el mismo total en la consulta D.
+- **Crear el caché es el paso que más pesa.** Polars lo hace en streaming: 2.2 s con 2.1 GB de memoria, frente a 13.2 GB de pandas, y genera el Parquet más chico.
+- **Sobre Parquet, cualquier consulta tarda milisegundos**, salvo en PySpark, que tarda casi 2 s.
+
+### Qué motor usar
+
+- **`perudatos` usa Polars:** crea el caché con la menor memoria y no depende de pandas ni de pyarrow. Pesa 154 MB instalado.
+- **DuckDB** es una buena alternativa si trabajas con SQL. Con los CSV del MEF necesita declarar el dialecto (`quote`, `escape`, `strict_mode=false`) y los tipos.
+- **pandas** sirve para archivos chicos. La mediana de los archivos del MEF es de 15 MB, pero 76 pasan de 1 GB y ahí la memoria supera la de una laptop común. Si lo usas, declara `dtype=str` para los códigos.
+- **PySpark** no aporta en una sola máquina: es entre 3 y 6 veces más lento que Polars o DuckDB y requiere Java.
 
 ## Encontrar archivos
 
