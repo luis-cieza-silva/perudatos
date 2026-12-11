@@ -24,3 +24,11 @@ def server() -> FakeServer:
     """Local HTTP server with ETag, Last-Modified, Range and If-Range support."""
     with serve() as state:
         yield state
+
+
+@pytest.fixture
+def inversiones() -> Path:
+    """Cut of `DETALLE_INVERSIONES.csv` as published on 2026-12-09, with its UTF-8 BOM: first
+    150 rows, rows with `FEC_REG_F9` (date and time) and rows without coordinates
+    (176 rows, 68 columns)."""
+    return DATA / "inversiones_recorte.csv"

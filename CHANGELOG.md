@@ -2,6 +2,14 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones según [Semantic Versioning](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Corregido
+
+- `mef.read()` lee las fechas con formato año-mes-día hora:minuto:segundo (por ejemplo, en `DETALLE_INVERSIONES.csv`) como fecha y hora. Antes quedaban como texto. Cada columna usa el primer formato que cumplen todos sus valores.
+- Las columnas `FEC_*` y las que tienen `_FEC_` en el nombre se leen como fechas, igual que `FECHA_*`.
+- `LATITUD` y `LONGITUD` se leen como número decimal. Antes quedaban como texto por tener más de 15 dígitos.
+
 ## [0.1.0] - 2026-12-11
 
 Primera versión, con el módulo `perudatos.mef` para los CSV del Portal de Datos Abiertos del MEF.
