@@ -2,7 +2,35 @@
 
 Paquete de Python para la lectura eficiente y la normalización de archivos de fuentes específicas de datos del Estado peruano.
 
-> **Estado: en desarrollo.** Sin versión publicada en PyPI. La API descrita aquí es la acordada para la primera versión; puede ajustarse antes de publicarla.
+> **Estado: v0.1.0, primera versión.** Incluye el módulo `perudatos.mef`. La API puede cambiar hasta la versión 1.0.
+
+## Instalación
+
+```bash
+pip install perudatos
+```
+
+Requiere Python 3.11 o superior. Instala Polars, pandas, pyarrow y tqdm.
+
+## Uso rápido
+
+```python
+from perudatos import mef
+
+gasto = mef.read("https://fs.datosabiertos.mef.gob.pe/datastorefiles/2026-Gasto-FONDES.csv")
+gasto.groupby("DEPARTAMENTO_META_NOMBRE")["MONTO_DEVENGADO"].sum().nlargest(3)
+```
+```
+Descargando 2026-Gasto-FONDES.csv: 100%|██████████| 962k/962k [00:00<00:00, 6.44MB/s]
+Listo: 1 166 filas y 53 columnas.
+Cambios: 8 columnas convertidas a número o fecha, 7 048 vacíos a nulo. Detalle: mef.changes(url)
+
+DEPARTAMENTO_META_NOMBRE
+HUANCAVELICA    22745739.90
+AYACUCHO        13460189.98
+SAN MARTIN      12536105.73
+Name: MONTO_DEVENGADO, dtype: float64
+```
 
 ## Alcance
 
@@ -18,13 +46,12 @@ Leer un CSV rápido ya lo resuelven pandas, Polars o DuckDB. Lo que no resuelven
 - **Tipos:** qué columnas son montos, fechas, años o identificadores, sin depender de la inferencia genérica.
 - **Códigos:** ubigeos, códigos presupuestales y otros identificadores que deben conservarse como texto con sus ceros a la izquierda.
 - **Formato:** encoding, separador, comillas y representación de vacíos propios de cada portal.
-- **Metadatos:** diccionarios de columnas publicados por la fuente, cuando existen y son utilizables.
 
-Un archivo de una fuente soportada se lee con las reglas de esa fuente; la detección automática del núcleo solo cubre lo que esas reglas no fijan.
+Un archivo de una fuente soportada se lee con las reglas de esa fuente. Las columnas que esas reglas no conocen se leen como texto, o como número solo si ningún valor cambia.
 
 | módulo | fuente | formato | estado |
 |---|---|---|---|
-| `perudatos.mef` | Portal de Datos Abiertos del MEF | CSV | en desarrollo |
+| `perudatos.mef` | Portal de Datos Abiertos del MEF | CSV | disponible desde v0.1.0 |
 | `perudatos.sunat` | SUNAT | por definir | planificado |
 | `perudatos.inei` | INEI | por definir | planificado |
 
@@ -37,10 +64,13 @@ perudatos/
 ├── core/            # compartido entre fuentes
 │   ├── download     # HTTP con reanudación por rangos (Range), Content-Length y validación por ETag
 │   ├── cache        # copia local en Parquet; el archivo se descarga y parsea una sola vez
-│   ├── dialect      # encoding, separador, comillas y encabezados
+│   ├── plan         # decide el tipo de cada columna en una pasada y lo aplica con Polars
 │   ├── changes      # registro de cada cambio aplicado
-│   └── summary      # resumen por columna de una tabla
-└── mef/             # reglas y convenciones del MEF
+│   ├── summary      # resumen por columna de una tabla
+│   └── memory       # estimación de memoria antes de cargar
+└── mef/
+    ├── schema       # columnas, tipos y formato del MEF
+    └── reader       # read, changes y summary
 ```
 
 Flujo de lectura:
