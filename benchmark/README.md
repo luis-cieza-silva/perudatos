@@ -43,3 +43,11 @@ Los archivos del año en curso cambian con frecuencia; los resultados registran 
 ## Resultados
 
 `resultados/resumen.md` (tabla) y `resultados/*.json` (todas las medidas, la máquina y las versiones).
+
+## Gráficos
+
+```bash
+uv run python graficos.py
+```
+
+Genera `../assets/tiempo.svg`, `../assets/disco.svg` y `../assets/codigos.svg` con la última corrida de `resultados/`. `tiempo.svg` va en el README y los otros dos en `BENCHMARKS.md`. Los tiempos de lectura y los códigos conservados salen del JSON; la descarga (~14 min a 11 MB/s), la conversión a Parquet y el tamaño de la copia en caché se midieron aparte con `2023-Gasto.csv` y están como constantes al inicio del script.

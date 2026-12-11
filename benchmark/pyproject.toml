@@ -5,6 +5,7 @@ description = "Benchmark de lectura de CSV del MEF: pandas, Polars, DuckDB y PyS
 requires-python = ">=3.12"
 dependencies = [
     "duckdb",
+    "matplotlib>=3.11.2",
     "pandas",
     "polars",
     "psutil",
