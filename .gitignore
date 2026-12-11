@@ -1,4 +1,4 @@
-datos/
+/datos/
 .venv/
 .env
 __pycache__/
