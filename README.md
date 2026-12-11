@@ -11,7 +11,7 @@ Lee con una línea los archivos que publican las entidades públicas del Perú. 
 
 Detalle de las mediciones en [BENCHMARKS.md](https://github.com/luis-cieza-silva/perudatos/blob/main/BENCHMARKS.md).
 
-> **Estado: v0.1.0, primera versión.** Incluye los módulos `perudatos.mef` y `perudatos.bcrp`. Próximas fuentes: SUNAT, INEI. La API puede cambiar hasta la versión 1.0.
+> **Estado: v0.3.0.** Incluye los módulos `perudatos.mef` y `perudatos.bcrp`. Próximas fuentes: SUNAT, INEI. La API puede cambiar hasta la versión 1.0.
 
 ## Puntos fuertes
 
