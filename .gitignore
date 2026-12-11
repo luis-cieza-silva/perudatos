@@ -1,0 +1,13 @@
+datos/
+.venv/
+.env
+__pycache__/
+*.egg-info/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Archivos privados de trabajo con agentes: no se publican
+AGENTS.md
+CLAUDE.md
+docs/
