@@ -110,7 +110,12 @@ def analyze(
         col.cleanable = counts.get(f"{name}__clean", 0)
         if kind in TYPED and counts[f"{name}__bad"]:
             col.kind = "text"
-            col.reason = f"{counts[f'{name}__bad']} valores no tienen el formato esperado"
+            bad = counts[f"{name}__bad"]
+            col.reason = (
+                "1 valor no tiene el formato esperado"
+                if bad == 1
+                else f"{_n(bad)} valores no tienen el formato esperado"
+            )
         elif kind is None:
             col.kind, col.reason = _infer(counts, name, rows, blanks)
         plan.columns[name] = col
@@ -180,9 +185,8 @@ def _column_changes(
     elif col.declared == "date":
         out.append(Change(name, "date", None, "Leída como fecha (día/mes/año)."))
     elif col.declared is None:
-        out.append(
-            Change(name, "unknown_column", None, f"Columna sin regla conocida: {col.reason}.")
-        )
+        rule = "unknown_column_number" if col.kind in TYPED else "unknown_column"
+        out.append(Change(name, rule, None, f"Columna sin regla conocida: {col.reason}."))
 
     if col.blanks and (blanks_as_null or col.kind in TYPED):
         out.append(
@@ -190,7 +194,11 @@ def _column_changes(
                 name,
                 "blank_to_null",
                 col.blanks,
-                f'{_n(col.blanks)} valores vacíos ("" o espacios) convertidos a nulo.',
+                (
+                    '1 valor vacío ("" o espacios) convertido a nulo.'
+                    if col.blanks == 1
+                    else f'{_n(col.blanks)} valores vacíos ("" o espacios) convertidos a nulo.'
+                ),
             )
         )
     if clean_text and col.kind == "text" and col.cleanable:

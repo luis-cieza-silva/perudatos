@@ -14,15 +14,17 @@ from urllib.parse import urlsplit
 import polars as pl
 
 from perudatos.core import cache, memory, plan
-from perudatos.core.changes import Change
+from perudatos.core.changes import Change, changes_frame
 from perudatos.core.errors import PerudatosError, PerudatosWarning
 from perudatos.core.output import to_pandas
+from perudatos.core.summary import summarize
 from perudatos.mef import schema
 
 if TYPE_CHECKING:
     import pandas as pd
 
 PLAN_FILE = "plan.json"
+CONVERSIONS = frozenset({"amount_as_number", "integer", "date", "unknown_column_number"})
 
 
 def read(
@@ -59,16 +61,9 @@ def read(
     _check_columns(list(filters), names, argument="filters")
 
     if raw:
-        data, kinds, changes = table.raw, dict.fromkeys(names, "text"), []
+        data, kinds, changes, rows = table.raw, dict.fromkeys(names, "text"), [], None
     else:
-        the_plan = _plan(table)
-        data = plan.apply(
-            table.raw,
-            the_plan,
-            date_format=schema.DATE_FORMAT,
-            blanks_as_null=blanks_as_null,
-            clean_text=clean_text,
-        )
+        data, the_plan = _typed(table, blanks_as_null=blanks_as_null, clean_text=clean_text)
         kinds = {name: col.kind for name, col in the_plan.columns.items()}
         changes = plan.changes(
             the_plan,
@@ -76,6 +71,7 @@ def read(
             clean_text=clean_text,
             dialect=schema.DIALECT,
         )
+        rows = the_plan.rows
 
     if filters:
         data = data.filter(_filter_expr(filters, kinds))
@@ -84,13 +80,73 @@ def read(
         changes = [c for c in changes if c.column in ("", *wanted)]
 
     if not filters:
-        rows = _rows(table) if raw else the_plan.rows
+        rows = _rows(table) if raw else rows
         if rows:
             memory.warn_if_too_big(memory.estimate(data, rows, backend), memory.total_memory())
 
     df = data.collect()
-    _say(df, changes, raw)
+    _say(df, changes, raw, _hint(source))
     return df if backend == "polars" else to_pandas(df)
+
+
+def changes(
+    source: str | Path, *, blanks_as_null: bool = True, clean_text: bool = False
+) -> pd.DataFrame:
+    """What ``mef.read(source)`` changes in the data, one row per change.
+
+    Columns: ``column``, ``rule``, ``rows`` (rows affected; empty when the rule
+    applies to the whole column, like a type) and ``description``. Use the same
+    ``blanks_as_null`` and ``clean_text`` as in the read. The counts refer to the
+    whole file, even if the read used ``columns`` or ``filters``.
+    """
+    table = _open(source)
+    the_plan = _plan(table)
+    found = plan.changes(
+        the_plan, blanks_as_null=blanks_as_null, clean_text=clean_text, dialect=schema.DIALECT
+    )
+    return to_pandas(changes_frame(found))
+
+
+def summary(data: pd.DataFrame | pl.DataFrame | str | Path) -> pd.DataFrame:
+    """What a table contains, one row per column.
+
+    ``data`` is a DataFrame (pandas or Polars) or the source of a file (URL or path):
+    with a source, the summary runs over the whole file without loading it in memory,
+    and ``unique`` is approximate. Columns: ``column``, ``type``, ``nulls``,
+    ``pct_nulls``, ``unique``, ``min``, ``max``, ``leading_zeros`` (code columns:
+    values that start with 0) and ``total`` (amount columns).
+    """
+    exact = True
+    if isinstance(data, str | Path):
+        table, exact = _open(data), False
+        lazy, _ = _typed(table, blanks_as_null=True, clean_text=False)
+    elif isinstance(data, pl.DataFrame):
+        lazy = data.lazy()
+    elif isinstance(data, pl.LazyFrame):
+        lazy, exact = data, False
+    elif type(data).__module__.startswith("pandas"):
+        lazy = pl.from_pandas(data).lazy()
+    else:
+        raise PerudatosError(
+            "mef.summary() recibe un DataFrame de pandas o de Polars, o la URL o ruta de un "
+            f"archivo; recibió {type(data).__name__}."
+        )
+    return to_pandas(summarize(lazy, schema.kind_of, exact=exact))
+
+
+def _typed(
+    table: _Table, *, blanks_as_null: bool, clean_text: bool
+) -> tuple[pl.LazyFrame, plan.Plan]:
+    """The table with the MEF rules applied, still lazy."""
+    the_plan = _plan(table)
+    data = plan.apply(
+        table.raw,
+        the_plan,
+        date_format=schema.DATE_FORMAT,
+        blanks_as_null=blanks_as_null,
+        clean_text=clean_text,
+    )
+    return data, the_plan
 
 
 class _Table:
@@ -232,16 +288,45 @@ def _check_filter_value(name: str, value: Any, kind: str) -> None:
         )
 
 
-def _say(df: pl.DataFrame, changes: list[Change], raw: bool) -> None:
+def _say(df: pl.DataFrame, changes: list[Change], raw: bool, hint: str) -> None:
     rows = f"{df.height:,}".replace(",", " ")
     row_word = "fila" if df.height == 1 else "filas"
     col_word = "columna" if df.width == 1 else "columnas"
     print(f"Listo: {rows} {row_word} y {df.width} {col_word}.")
     if raw:
         print("Lectura cruda: sin cambios, todas las columnas como texto.")
-    elif changes:
-        n = len(changes)
-        word = "cambio" if n == 1 else "cambios"
-        print(
-            f"Se hicieron {n} {word} para que los datos queden bien. Para verlos: mef.changes(url)"
+        return
+    parts = []
+    converted = sum(1 for c in changes if c.rule in CONVERSIONS)
+    if converted:
+        word = _plural(converted, "columna convertida", "columnas convertidas")
+        parts.append(f"{converted} {word} a número o fecha")
+    blanks = sum(c.rows or 0 for c in changes if c.rule == "blank_to_null")
+    if blanks:
+        parts.append(f"{_n(blanks)} {_plural(blanks, 'vacío', 'vacíos')} a nulo")
+    cleaned = sum(c.rows or 0 for c in changes if c.rule == "clean_text")
+    if cleaned:
+        parts.append(f"{_n(cleaned)} {_plural(cleaned, 'texto limpiado', 'textos limpiados')}")
+    skipped = sum(1 for c in changes if c.rule.endswith("_skipped"))
+    if skipped:
+        parts.append(
+            f"{skipped} {_plural(skipped, 'columna quedó', 'columnas quedaron')} como texto "
+            "por valores inesperados"
         )
+    if parts:
+        print(f"Cambios: {', '.join(parts)}. Detalle: {hint}")
+    else:
+        print(f"Sin cambios en los valores. Detalle: {hint}")
+
+
+def _hint(source: str | Path) -> str:
+    is_url = str(source).startswith(("http://", "https://"))
+    return "mef.changes(url)" if is_url else "mef.changes(ruta)"
+
+
+def _plural(n: int, one: str, many: str) -> str:
+    return one if n == 1 else many
+
+
+def _n(number: int) -> str:
+    return f"{number:,}".replace(",", " ")

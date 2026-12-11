@@ -264,7 +264,8 @@ def test_says_what_it_read(fondes: Path, capsys):
 
     out = capsys.readouterr().out
     assert "Listo: 1 166 filas y 53 columnas." in out
-    assert "mef.changes(url)" in out
+    assert "Cambios: 8 columnas convertidas a número o fecha, 7 048 vacíos a nulo." in out
+    assert "mef.changes(ruta)" in out
 
 
 def test_warns_when_the_table_will_not_fit(server, covid: Path, monkeypatch):
