@@ -8,6 +8,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 
 - `mef.read()` lee las fechas con formato año-mes-día hora:minuto:segundo (por ejemplo, en `DETALLE_INVERSIONES.csv`) como fecha y hora. Antes quedaban como texto. Cada columna usa el primer formato que cumplen todos sus valores.
 - Las columnas `FEC_*` y las que tienen `_FEC_` en el nombre se leen como fechas, igual que `FECHA_*`.
+- `UBIGEO` se declara como código: siempre se lee como texto y `mef.summary()` cuenta sus ceros a la izquierda. Antes conservaba los ceros solo si algún valor empezaba con cero.
 - `LATITUD` y `LONGITUD` se leen como número decimal. Antes quedaban como texto por tener más de 15 dígitos.
 
 ## [0.1.0] - 2026-12-11
