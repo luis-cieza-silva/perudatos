@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Si usas perudatos en un trabajo, cítalo con estos datos."
+type: software
+title: perudatos
+abstract: "Paquete de Python que lee archivos de entidades públicas del Perú con los tipos correctos. Primer módulo: CSV del Portal de Datos Abiertos del MEF."
+version: 0.1.0
+date-released: 2026-12-10
+license: MIT
+repository-code: "https://github.com/luis-cieza-silva/perudatos"
+url: "https://pypi.org/project/perudatos/"
+authors:
+  - given-names: Luis
+    family-names: Cieza
+keywords:
+  - Perú
+  - MEF
+  - datos abiertos
+  - pandas
+  - polars
