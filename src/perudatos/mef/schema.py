@@ -12,7 +12,7 @@ from perudatos.core.plan import Kind
 
 SOURCE = "mef"
 HOST = "fs.datosabiertos.mef.gob.pe"
-RULES_VERSION = 2
+RULES_VERSION = 3
 CSV_FORMAT = CsvFormat(separator=",", quote_char='"', encoding="utf8")
 # Tried in order; each date column keeps the first format all its values match.
 DATE_FORMATS = ("%d/%m/%Y", "%Y-%m-%d %H:%M:%S")
@@ -56,6 +56,7 @@ CODES = frozenset(
         "ESPECIFICA_DET",
         "DISPOSITIVO_LEGAL",
         "AMBITO_RESPONSABLE",
+        "UBIGEO",
     }
 )
 TEXT = frozenset({"NORMA_REFERENCIA", "REFERENCIA", "DISPOSITIVO_LEGAL_DESCRIPCION"})

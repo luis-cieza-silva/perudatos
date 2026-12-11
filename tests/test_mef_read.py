@@ -109,6 +109,22 @@ def test_reads_inversiones_dates_coordinates_and_ubigeo(inversiones: Path):
     assert df["UBIGEO"].str.starts_with("0").any()
 
 
+def test_ubigeo_is_a_code_even_without_leading_zeros(tmp_path: Path):
+    csv = write_csv(tmp_path / "m.csv", [["UBIGEO"], ["150101"], ["150102"]])
+
+    df = mef.read(csv, backend="polars")
+
+    assert df.schema["UBIGEO"] == pl.String
+    changes = mef.changes(csv)
+    assert "code_as_text" in set(changes.loc[changes["column"] == "UBIGEO", "rule"])
+
+
+def test_summary_counts_ubigeo_leading_zeros(inversiones: Path):
+    row = mef.summary(mef.read(inversiones)).set_index("column").loc["UBIGEO"]
+
+    assert row["leading_zeros"] > 0
+
+
 def test_inversiones_changes_name_each_date_format(inversiones: Path):
     changes = mef.changes(inversiones)
     dates = changes[changes["rule"] == "date"]
