@@ -1,7 +1,7 @@
 from pathlib import Path
 
 import pytest
-from fake_server import FakeServer, serve
+from fake_server import FakeBcrp, FakeServer, serve, serve_bcrp
 
 DATA = Path(__file__).parent / "datos"
 
@@ -32,3 +32,16 @@ def inversiones() -> Path:
     150 rows, rows with `FEC_REG_F9` (date and time) and rows without coordinates
     (176 rows, 68 columns)."""
     return DATA / "inversiones_recorte.csv"
+
+
+@pytest.fixture
+def bcrp_api(monkeypatch: pytest.MonkeyPatch) -> FakeBcrp:
+    """Local imitation of the BCRP API, with real responses saved on 2026-12-11 in
+    `tests/datos/bcrp/` (a few periods each) and the HTML page its CDN sends instead
+    of the data. No pauses between retries."""
+    from perudatos.bcrp import reader
+
+    with serve_bcrp((DATA / "bcrp" / "bloqueo.html").read_bytes()) as state:
+        monkeypatch.setattr(reader, "API", state.url)
+        monkeypatch.setattr(reader, "PAUSE", 0)
+        yield state

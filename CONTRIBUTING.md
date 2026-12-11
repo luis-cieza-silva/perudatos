@@ -49,9 +49,12 @@ perudatos/
 │   ├── changes      # registro de cada cambio aplicado
 │   ├── summary      # resumen por columna de una tabla
 │   └── memory       # estimación de memoria antes de cargar
-└── mef/
-    ├── schema       # columnas, tipos y formato del MEF
-    └── reader       # read, changes y summary
+├── mef/
+│   ├── schema       # columnas, tipos y formato del MEF
+│   └── reader       # read, changes y summary
+└── bcrp/
+    ├── schema       # códigos, periodicidades y etiquetas de periodo del BCRP
+    └── reader       # read: consulta a la API, sin caché
 ```
 
 Flujo de lectura:

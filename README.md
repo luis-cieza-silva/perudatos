@@ -5,13 +5,13 @@
 [![CI](https://github.com/luis-cieza-silva/perudatos/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/luis-cieza-silva/perudatos/actions/workflows/ci.yml)
 [![Licencia](https://img.shields.io/pypi/l/perudatos)](https://github.com/luis-cieza-silva/perudatos/blob/main/LICENSE)
 
-Lee con una línea los archivos que publican las entidades públicas del Perú. Empieza por los CSV del MEF: montos como números, códigos con sus ceros a la izquierda y una copia local que se actualiza sola cuando el MEF cambia el archivo.
+Lee con una línea los archivos que publican las entidades públicas del Perú. Empieza por los CSV del MEF: montos como números, códigos con sus ceros a la izquierda y una copia local que se actualiza sola cuando el MEF cambia el archivo. También descarga las series estadísticas del BCRP, con fechas reales en lugar de `"Ene.2020"`.
 
 <img src="https://raw.githubusercontent.com/luis-cieza-silva/perudatos/main/assets/tiempo.svg" alt="Tiempo acumulado en 5 lecturas de 2023-Gasto.csv: 72 minutos con pd.read_csv(url), 15 minutos con mef.read(url)" width="100%">
 
 Detalle de las mediciones en [BENCHMARKS.md](https://github.com/luis-cieza-silva/perudatos/blob/main/BENCHMARKS.md).
 
-> **Estado: v0.1.0, primera versión.** Incluye el módulo `perudatos.mef`. Próximas fuentes: SUNAT, INEI. La API puede cambiar hasta la versión 1.0.
+> **Estado: v0.1.0, primera versión.** Incluye los módulos `perudatos.mef` y `perudatos.bcrp`. Próximas fuentes: SUNAT, INEI. La API puede cambiar hasta la versión 1.0.
 
 ## Puntos fuertes
 
@@ -41,7 +41,7 @@ mef.read(url)["UBIGEO"].unique()[:6]
 pip install perudatos
 ```
 
-Requiere Python 3.11 o superior. Instala Polars, pandas, pyarrow y tqdm.
+Requiere Python 3.11 o superior. Instala Polars, pandas, pyarrow, tqdm y certifi.
 
 ## Uso rápido
 
@@ -83,6 +83,22 @@ mef.read(url, backend="polars")  # DataFrame de Polars
 
 La API está en inglés, como la de pandas y Polars; los mensajes y errores, en español. Todas las opciones están en la [guía del módulo MEF](https://github.com/luis-cieza-silva/perudatos/blob/main/guia/mef.md).
 
+## Series del BCRP
+
+```python
+from perudatos import bcrp
+
+bcrp.read("PN38714BM-PN01273PM", "2020-01", "2024-12")
+```
+```
+Listo: 60 periodos y 2 series (mensual).
+  PN38714BM: Balanza comercial - valores FOB (millones US$) - Exportaciones
+  PN01273PM: Índice de precios Lima Metropolitana (var% 12 meses) - IPC
+Sin cambios en los valores.
+```
+
+Una columna `periodo` con fechas y una columna por código, con `n.d.` como nulo. Acepta años, meses, trimestres (`"2020-T1"`) o días, y la serie completa si no se dan fechas. Detalle en la [guía del módulo BCRP](https://github.com/luis-cieza-silva/perudatos/blob/main/guia/bcrp.md).
+
 ## Qué corrige en los datos del MEF
 
 El paquete corrige lo que impide leer bien los datos y no toca el contenido del texto salvo que se pida. Cada cambio aparece en `mef.changes(url)` con el número de filas afectadas.
@@ -111,7 +127,7 @@ La primera lectura de un link descarga el archivo y guarda una copia en Parquet 
 
 ## Encontrar archivos
 
-`perudatos` no busca archivos. Para encontrar la URL de un archivo sin programar, usa [Datero](https://datero-hub.com), un buscador de datos abiertos del Perú.
+`perudatos` no busca archivos ni series. Para encontrar la URL de un archivo o el código de una serie del BCRP sin programar, usa [Datero](https://datero-hub.com), un buscador de datos abiertos del Perú.
 
 ## Contribuir
 
