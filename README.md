@@ -197,6 +197,16 @@ Escenarios:
 
 Máquina: Apple M5 Pro, 15 núcleos, 24 GB de RAM, Python 3.12. Versiones: pandas 3.1, pyarrow 26.0, Polars 2.2, DuckDB 2.0 y PySpark 4.3. El detalle está en `benchmark/resultados/`.
 
+Archivos medidos, del Portal de Datos Abiertos del MEF:
+
+| archivo | tamaño | filas | columnas |
+|---|---|---|---|
+| `2026-Gasto-FONDES.csv` | 962 KB | 1 166 | 53 |
+| `2022-Gasto-COVID-19.csv` | 71.8 MB | 77 915 | 63 |
+| `2023-Gasto.csv` | 9.1 GB | 10 741 794 | 63 |
+
+Con los dos archivos chicos las diferencias no pesan: pandas, Polars y DuckDB tardan menos de 0.3 s en cualquier escenario, y PySpark entre 1.3 y 2 s, por el costo fijo de cada operación en Spark (sin contar los 2 s de arranque). Los resultados de los tres archivos están en `benchmark/resultados/resumen.md`.
+
 ### Resultados con `2023-Gasto.csv` (9.1 GB, 10 741 794 filas, 63 columnas)
 
 | motor | B: con esquema | C: CSV a Parquet | Parquet resultante | D: consulta |

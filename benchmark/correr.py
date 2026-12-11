@@ -209,10 +209,18 @@ def resumen(info):
         + ", ".join(f"{k} {v}" for k, v in m["versiones"].items() if v)
         + ".",
         "",
+        "## Archivos",
+        "",
+        "| archivo | tamaño | filas | columnas |",
+        "|---|---|---|---|",
+        *_archivos(info),
+        "",
+        "## Mediciones",
+        "",
         "Mediana de las repeticiones. Tiempo = solo la operación; arranque = importar el motor y crear la sesión.",
         "",
-        "| archivo | escenario | motor | tiempo (s) | arranque (s) | memoria máx. (MB) | resultado |",
-        "|---|---|---|---|---|---|---|",
+        "| archivo | tamaño | escenario | motor | tiempo (s) | arranque (s) | memoria máx. (MB) | resultado |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for c in info["corridas"]:
         ok = [x for x in c["medidas"] if not x.get("error")]
@@ -223,14 +231,36 @@ def resumen(info):
             met = ok[0]["metricas"]
             res = ", ".join(f"{k}={v}" for k, v in met.items())
             lineas.append(
-                f"| {c['archivo']} | {c['escenario']} | {c['motor']} | {t:.2f} | {arr:.2f} | {mem:.0f} | {res} |"
+                f"| {c['archivo']} | {_tamano(c['bytes'])} | {c['escenario']} | {c['motor']} | {t:.2f} | {arr:.2f} | {mem:.0f} | {res} |"
             )
         else:
             x = c["medidas"][0]
             lineas.append(
-                f"| {c['archivo']} | {c['escenario']} | {c['motor']} | - | - | {x['pico_mb']} | {x['error']} |"
+                f"| {c['archivo']} | {_tamano(c['bytes'])} | {c['escenario']} | {c['motor']} | - | - | {x['pico_mb']} | {x['error']} |"
             )
     return "\n".join(lineas) + "\n"
+
+
+def _archivos(info):
+    """Una fila por archivo: tamaño en disco y filas y columnas leídas con esquema (escenario B)."""
+    vistos = {}
+    for c in info["corridas"]:
+        fila = vistos.setdefault(c["archivo"], {"bytes": c["bytes"], "filas": "-", "columnas": "-"})
+        ok = [x for x in c["medidas"] if not x.get("error")]
+        if c["escenario"] == "B" and ok and fila["filas"] == "-":
+            fila["filas"] = f"{ok[0]['metricas']['filas']:,}".replace(",", " ")
+            fila["columnas"] = ok[0]["metricas"]["columnas"]
+    return [
+        f"| {nombre} | {_tamano(f['bytes'])} | {f['filas']} | {f['columnas']} |"
+        for nombre, f in vistos.items()
+    ]
+
+
+def _tamano(n):
+    for unidad, base in (("GB", 1024**3), ("MB", 1024**2), ("KB", 1024)):
+        if n >= base:
+            return f"{n / base:.1f} {unidad}"
+    return f"{n} B"
 
 
 if __name__ == "__main__":
