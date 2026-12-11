@@ -3,13 +3,13 @@
 [![PyPI](https://img.shields.io/pypi/v/perudatos)](https://pypi.org/project/perudatos/)
 [![Python](https://img.shields.io/python/required-version-toml?tomlFilePath=https://raw.githubusercontent.com/luis-cieza-silva/perudatos/main/pyproject.toml)](https://pypi.org/project/perudatos/)
 [![CI](https://github.com/luis-cieza-silva/perudatos/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/luis-cieza-silva/perudatos/actions/workflows/ci.yml)
-[![Licencia](https://img.shields.io/pypi/l/perudatos)](LICENSE)
+[![Licencia](https://img.shields.io/pypi/l/perudatos)](https://github.com/luis-cieza-silva/perudatos/blob/main/LICENSE)
 
 Lee con una línea los archivos que publican las entidades públicas del Perú. Empieza por los CSV del MEF: montos como números, códigos con sus ceros a la izquierda y una copia local que se actualiza sola cuando el MEF cambia el archivo.
 
-<img src="assets/tiempo.svg" alt="Tiempo acumulado en 5 lecturas de 2023-Gasto.csv: 72 minutos con pd.read_csv(url), 15 minutos con mef.read(url)" width="100%">
+<img src="https://raw.githubusercontent.com/luis-cieza-silva/perudatos/main/assets/tiempo.svg" alt="Tiempo acumulado en 5 lecturas de 2023-Gasto.csv: 72 minutos con pd.read_csv(url), 15 minutos con mef.read(url)" width="100%">
 
-Detalle de las mediciones en [BENCHMARKS.md](BENCHMARKS.md).
+Detalle de las mediciones en [BENCHMARKS.md](https://github.com/luis-cieza-silva/perudatos/blob/main/BENCHMARKS.md).
 
 > **Estado: v0.1.0, primera versión.** Incluye el módulo `perudatos.mef`. Próximas fuentes: SUNAT, INEI. La API puede cambiar hasta la versión 1.0.
 
@@ -81,7 +81,7 @@ mef.read(url, raw=True)          # el archivo tal cual, todas las columnas como 
 mef.read(url, backend="polars")  # DataFrame de Polars
 ```
 
-La API está en inglés, como la de pandas y Polars; los mensajes y errores, en español. Todas las opciones están en la [guía del módulo MEF](guia/mef.md).
+La API está en inglés, como la de pandas y Polars; los mensajes y errores, en español. Todas las opciones están en la [guía del módulo MEF](https://github.com/luis-cieza-silva/perudatos/blob/main/guia/mef.md).
 
 ## Qué corrige en los datos del MEF
 
@@ -107,7 +107,7 @@ Problemas conocidos del origen que el paquete no corrige:
 
 ## Caché
 
-La primera lectura de un link descarga el archivo y guarda una copia en Parquet en la carpeta de caché del sistema. Las siguientes le preguntan al servidor si el archivo cambió (`ETag` y `Last-Modified`), lo que tarda menos de un segundo, y vuelven a descargar solo si el MEF lo actualizó. La variable de entorno `PERUDATOS_CACHE` cambia la carpeta; para liberar espacio o forzar una descarga nueva, bórrala. Cada situación, los tiempos de cada paso y la carpeta de cada sistema operativo están en la [guía del módulo MEF](guia/mef.md#caché).
+La primera lectura de un link descarga el archivo y guarda una copia en Parquet en la carpeta de caché del sistema. Las siguientes le preguntan al servidor si el archivo cambió (`ETag` y `Last-Modified`), lo que tarda menos de un segundo, y vuelven a descargar solo si el MEF lo actualizó. La variable de entorno `PERUDATOS_CACHE` cambia la carpeta; para liberar espacio o forzar una descarga nueva, bórrala. Cada situación, los tiempos de cada paso y la carpeta de cada sistema operativo están en la [guía del módulo MEF](https://github.com/luis-cieza-silva/perudatos/blob/main/guia/mef.md#caché).
 
 ## Encontrar archivos
 
@@ -115,12 +115,12 @@ La primera lectura de un link descarga el archivo y guarda una copia en Parquet 
 
 ## Contribuir
 
-Si encuentras un archivo que se lee mal o tienes una propuesta, abre un issue. Para preparar el entorno, correr las pruebas o proponer una fuente nueva, lee [CONTRIBUTING.md](CONTRIBUTING.md).
+Si encuentras un archivo que se lee mal o tienes una propuesta, abre un issue. Para preparar el entorno, correr las pruebas o proponer una fuente nueva, lee [CONTRIBUTING.md](https://github.com/luis-cieza-silva/perudatos/blob/main/CONTRIBUTING.md).
 
 ## Citar
 
-Si usas `perudatos` en un trabajo, cítalo con los datos de [CITATION.cff](CITATION.cff). En GitHub, el botón *Cite this repository* da la referencia en APA y BibTeX.
+Si usas `perudatos` en un trabajo, cítalo con los datos de [CITATION.cff](https://github.com/luis-cieza-silva/perudatos/blob/main/CITATION.cff). En GitHub, el botón *Cite this repository* da la referencia en APA y BibTeX.
 
 ## Licencia
 
-[MIT](LICENSE)
+[MIT](https://github.com/luis-cieza-silva/perudatos/blob/main/LICENSE)
