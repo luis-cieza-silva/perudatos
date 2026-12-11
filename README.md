@@ -2,11 +2,11 @@
 
 Paquete de Python para la lectura eficiente y la normalización de archivos de fuentes específicas de datos del Estado peruano.
 
-> **Estado: en desarrollo.** Sin versión publicada en PyPI. La arquitectura y la API descritas aquí son una propuesta y pueden cambiar antes de la primera versión.
+> **Estado: en desarrollo.** Sin versión publicada en PyPI. La API descrita aquí es la acordada para la primera versión; puede ajustarse antes de publicarla.
 
 ## Alcance
 
-`perudatos` recibe la URL de un archivo publicado por una entidad pública, lo descarga, lo parsea con un motor columnar y aplica reglas de normalización deterministas por fuente. Devuelve un DataFrame tipado y un reporte de las transformaciones aplicadas.
+`perudatos` recibe la URL de un archivo publicado por una entidad pública, lo descarga, lo parsea con un motor columnar y aplica reglas de normalización deterministas por fuente. Devuelve un DataFrame de pandas (o de Polars) con tipos correctos y registra cada cambio aplicado.
 
 El paquete no publica, aloja ni cataloga datos.
 
@@ -34,42 +34,77 @@ Un núcleo compartido y un módulo por fuente. El núcleo resuelve lo común a c
 
 ```
 perudatos/
-├── nucleo/          # compartido entre fuentes
-│   ├── descarga     # HTTP con reanudación por rangos (Range) y verificación de Content-Length
+├── core/            # compartido entre fuentes
+│   ├── download     # HTTP con reanudación por rangos (Range), Content-Length y validación por ETag
 │   ├── cache        # copia local en Parquet; el archivo se descarga y parsea una sola vez
-│   ├── deteccion    # encoding, separador, comillas y encabezados
-│   ├── reporte      # registro de cada transformación aplicada
-│   └── perfil       # resumen estadístico de una tabla
+│   ├── dialect      # encoding, separador, comillas y encabezados
+│   ├── changes      # registro de cada cambio aplicado
+│   └── summary      # resumen por columna de una tabla
 └── mef/             # reglas y convenciones del MEF
 ```
 
 Flujo de lectura:
 
 ```
-URL ─► descarga ─► caché (Parquet) ─► parseo ─► reglas de la fuente ─► DataFrame + reporte
-                         ▲                                 │
-                         └──────── lecturas siguientes ────┘
+URL ─► descarga ─► parseo (dialecto de la fuente) ─► caché (Parquet, texto crudo) ─► reglas de la fuente ─► DataFrame + cambios
+                                                            ▲                                  │
+                                                            └────── lecturas siguientes ───────┘
 ```
 
 ## Diseño
 
-- **Transformaciones explícitas.** Ningún valor cambia sin quedar registrado en el reporte (por ejemplo, una columna de códigos leída como texto para conservar ceros a la izquierda, o el conteo de filas con montos vacíos).
-- **Modo crudo.** Lectura sin transformaciones, para comparar con el archivo original.
+- **Transformaciones explícitas.** Ningún valor cambia sin quedar registrado en `mef.changes()` (por ejemplo, una columna de códigos leída como texto para conservar ceros a la izquierda, o el conteo de filas con montos vacíos).
+- **Modo crudo.** `raw=True` lee sin transformaciones, para comparar con el archivo original.
 - **Reglas deterministas.** Las normalizaciones son reglas escritas a mano por fuente; no se usan modelos de IA.
 - **Superficie mínima.** Pocas funciones públicas; sin abstracciones que no tengan un uso actual.
 - **Archivos grandes.** Pensado para CSV de varios GB en una laptop: lectura columnar, caché en Parquet y descarga reanudable.
 
-## API (propuesta)
+## API
+
+La API está en inglés, como la de pandas y Polars. Los mensajes y errores están en español.
 
 ```python
 from perudatos import mef
 
-df = mef.leer(url)              # DataFrame tipado y normalizado
-df = mef.leer(url, crudo=True)  # sin transformaciones
-mef.perfil(df)                  # filas, columnas, tipos, nulos, únicos, mínimos y máximos
+url = "https://fs.datosabiertos.mef.gob.pe/datastorefiles/2023-Gasto.csv"
+gasto = mef.read(url)
+```
+```
+Descargando 2023-Gasto.csv  ███████░░░  6.1/9.1 GB  · 4 min restantes
+Listo: 10 741 794 filas y 63 columnas.
+Se hicieron 6 cambios para que los datos queden bien. Para verlos: mef.changes(url)
 ```
 
-Por definir: el tipo de DataFrame que devuelve `leer`, el formato del reporte y la invalidación del caché cuando la fuente actualiza un archivo.
+`gasto` es un DataFrame de pandas con los tipos correctos: códigos como texto con sus ceros a la izquierda y montos como números. La siguiente lectura de la misma URL sale del caché, salvo que el MEF haya actualizado el archivo.
+
+```python
+# Traer solo una parte del archivo: usa menos memoria y es más rápido
+gasto = mef.read(
+    url,
+    columns=["MES_EJE", "MONTO_DEVENGADO"],                 # solo estas columnas
+    filters={"DEPARTAMENTO_EJECUTORA_NOMBRE": "CAJAMARCA"},  # solo estas filas
+)
+gasto.groupby("MES_EJE")["MONTO_DEVENGADO"].sum()
+
+mef.summary(gasto)               # columnas, tipos, vacíos, valores únicos, mínimos y máximos
+mef.changes(url)                 # qué se cambió y en cuántas filas
+mef.read(url, raw=True)          # el archivo tal cual, todas las columnas como texto
+mef.read(url, backend="polars")  # DataFrame de Polars
+```
+
+| función | devuelve |
+|---|---|
+| `read(source, *, columns=None, filters=None, raw=False, backend="pandas")` | DataFrame de pandas, o de Polars con `backend="polars"` |
+| `summary(data)` | DataFrame con una fila por columna; acepta un DataFrame o una URL |
+| `changes(source)` | DataFrame con una fila por cambio: columna, regla, filas afectadas y descripción |
+
+- `source` es una URL del MEF o la ruta a un CSV local.
+- `filters` acepta un valor (`{"MES_EJE": 12}`) o una lista de valores (`{"MES_EJE": [1, 2, 3]}`) por columna; las filas deben cumplir todas las condiciones.
+- Si una tabla no va a entrar en la memoria del equipo, `read` lo avisa antes de cargarla y sugiere usar `columns` o `filters`.
+
+### Caché
+
+El archivo se descarga una vez y se guarda como Parquet en la carpeta de caché del sistema (`~/Library/Caches/perudatos` en macOS, `~/.cache/perudatos` en Linux, `%LOCALAPPDATA%\perudatos\Cache` en Windows). La variable de entorno `PERUDATOS_CACHE` cambia la ubicación. En cada lectura se consulta al servidor con `ETag` y `Last-Modified`; si el archivo cambió, se descarga de nuevo. Sin conexión, se usa la copia local con un aviso. Para liberar espacio, basta con borrar la carpeta.
 
 ## Tecnologías
 
@@ -77,6 +112,8 @@ Por definir: el tipo de DataFrame que devuelve `leer`, el formato del reporte y 
 |---|---|
 | lenguaje | Python |
 | motor de lectura | Polars |
+| salida por defecto | pandas (con pyarrow) |
+| progreso de descarga | tqdm |
 | caché | Apache Parquet |
 | entorno y empaquetado | uv |
 | lint y formato | Ruff |
@@ -117,7 +154,7 @@ Tiempo de la operación y memoria máxima. No incluye el arranque del motor, que
 
 ### Qué motor usar
 
-- **`perudatos` usa Polars:** crea el caché con la menor memoria y no depende de pandas ni de pyarrow. Pesa 154 MB instalado.
+- **`perudatos` lee con Polars:** crea el caché con la menor memoria y aplica las reglas en segundos. Entrega pandas por defecto porque es lo que usa la mayoría, con los tipos ya resueltos.
 - **DuckDB** es una buena alternativa si trabajas con SQL. Con los CSV del MEF necesita declarar el dialecto (`quote`, `escape`, `strict_mode=false`) y los tipos.
 - **pandas** sirve para archivos chicos. La mediana de los archivos del MEF es de 15 MB, pero 76 pasan de 1 GB y ahí la memoria supera la de una laptop común. Si lo usas, declara `dtype=str` para los códigos.
 - **PySpark** no aporta en una sola máquina: es entre 3 y 6 veces más lento que Polars o DuckDB y requiere Java.
