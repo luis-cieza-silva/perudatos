@@ -7,3 +7,11 @@ class PerudatosError(Exception):
 
 class DownloadError(PerudatosError):
     """A file could not be downloaded."""
+
+
+class ConnectionFailed(DownloadError):
+    """The server could not be reached (no network, DNS failure, timeout)."""
+
+
+class PerudatosWarning(UserWarning):
+    """Something the user should know about, that does not stop the read."""

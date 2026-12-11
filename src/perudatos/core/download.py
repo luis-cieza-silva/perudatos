@@ -22,7 +22,7 @@ from urllib.parse import urlsplit
 from tqdm.auto import tqdm
 
 from perudatos import __version__
-from perudatos.core.errors import DownloadError
+from perudatos.core.errors import ConnectionFailed, DownloadError
 
 CHUNK_SIZE = 1024 * 1024
 DISK_MARGIN = 100 * 1024 * 1024
@@ -123,7 +123,7 @@ def _attempt(
         raise DownloadError(_http_message(url, exc.code)) from exc
     except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
         host = urlsplit(url).netloc
-        raise DownloadError(
+        raise ConnectionFailed(
             f"No se pudo conectar con {host}. Revisa tu conexión a internet y vuelve a intentar."
         ) from exc
 
