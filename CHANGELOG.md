@@ -2,7 +2,7 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones según [Semantic Versioning](https://semver.org/lang/es/).
 
-## [Sin publicar]
+## [0.2.0] - 2026-12-11
 
 ### Corregido
 
@@ -10,6 +10,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 - Las columnas `FEC_*` y las que tienen `_FEC_` en el nombre se leen como fechas, igual que `FECHA_*`.
 - `UBIGEO` se declara como código: siempre se lee como texto y `mef.summary()` cuenta sus ceros a la izquierda. Antes conservaba los ceros solo si algún valor empezaba con cero.
 - `LATITUD` y `LONGITUD` se leen como número decimal. Antes quedaban como texto por tener más de 15 dígitos.
+
+- Las copias en caché de la versión anterior se siguen usando: el paquete vuelve a analizar la tabla, sin descargarla de nuevo.
+
+### Cambiado
+
+- README más corto: qué es, por qué usarlo y cómo empezar. La referencia del módulo pasa a `guia/mef.md`, las mediciones a `BENCHMARKS.md` y la arquitectura a `CONTRIBUTING.md`. Se agrega `CITATION.cff`.
+- Los tamaños de la documentación usan unidades de 1024 bytes: la copia en caché de `2023-Gasto.csv` ocupa 324 MB (antes se indicaban 340 MB, en unidades de 1000).
 
 ## [0.1.0] - 2026-12-11
 
@@ -31,4 +38,5 @@ Primera versión, con el módulo `perudatos.mef` para los CSV del Portal de Dato
 - Caché en Parquet en la carpeta de caché del sistema (`PERUDATOS_CACHE` la cambia), validado con `ETag` y `Last-Modified` en cada lectura y usable sin conexión.
 - Mensajes y errores en español.
 
+[0.2.0]: https://github.com/luis-cieza-silva/perudatos/releases/tag/v0.2.0
 [0.1.0]: https://github.com/luis-cieza-silva/perudatos/releases/tag/v0.1.0

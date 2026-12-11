@@ -1,6 +1,6 @@
 [project]
 name = "perudatos"
-version = "0.1.0"
+version = "0.2.0"
 description = "Lee con una línea los archivos que publican las entidades públicas del Perú, con los tipos correctos. Primer módulo: CSV del MEF."
 readme = "README.md"
 license = "MIT"
