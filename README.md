@@ -72,7 +72,7 @@ gasto = mef.read(url)
 ```
 Descargando 2023-Gasto.csv  ███████░░░  6.1/9.1 GB  · 4 min restantes
 Listo: 10 741 794 filas y 63 columnas.
-Se hicieron 6 cambios para que los datos queden bien. Para verlos: mef.changes(url)
+Cambios: 9 columnas convertidas a número o fecha, 23 369 586 vacíos a nulo. Detalle: mef.changes(url)
 ```
 
 `gasto` es un DataFrame de pandas con los tipos correctos: códigos como texto con sus ceros a la izquierda y montos como números. La siguiente lectura de la misma URL sale del caché, salvo que el MEF haya actualizado el archivo.
@@ -96,12 +96,28 @@ mef.read(url, backend="polars")  # DataFrame de Polars
 | función | devuelve |
 |---|---|
 | `read(source, *, columns=None, filters=None, raw=False, blanks_as_null=True, clean_text=False, backend="pandas")` | DataFrame de pandas, o de Polars con `backend="polars"` |
-| `summary(data)` | DataFrame con una fila por columna; acepta un DataFrame o una URL |
-| `changes(source)` | DataFrame con una fila por cambio: columna, regla, filas afectadas y descripción |
+| `summary(data)` | DataFrame con una fila por columna; acepta un DataFrame (pandas o Polars) o la URL o ruta de un archivo |
+| `changes(source, *, blanks_as_null=True, clean_text=False)` | DataFrame con una fila por cambio: columna, regla, filas afectadas y descripción |
 
 - `source` es una URL del MEF o la ruta a un CSV local.
 - `filters` acepta un valor (`{"MES_EJE": 12}`) o una lista de valores (`{"MES_EJE": [1, 2, 3]}`) por columna; las filas deben cumplir todas las condiciones.
 - Si una tabla no va a entrar en la memoria del equipo, `read` lo avisa antes de cargarla y sugiere usar `columns` o `filters`.
+- `changes` recibe las mismas opciones que la lectura que quieres revisar. Cuenta las filas de todo el archivo, aunque la lectura haya usado `columns` o `filters`.
+- `summary` con una URL o ruta recorre todo el archivo sin cargarlo en memoria; en ese caso, `unique` es aproximado.
+
+Ejemplo de `mef.summary()` con `2026-Gasto-FONDES.csv` (algunas filas y columnas):
+
+```
+           column           type  nulls  pct_nulls        min         max  leading_zeros       total
+          ANO_EJE  número entero      0        0.0       2026        2026           <NA>         NaN
+           SECTOR          texto   1132       97.1         26          99              0         NaN
+           PLIEGO          texto   1132       97.1        006         461             29         NaN
+FECHA_PUBLICACION          fecha      0        0.0 2025-12-04  2026-12-04           <NA>         NaN
+DEPARTAMENTO_META          texto      0        0.0          0          25            366         NaN
+  MONTO_DEVENGADO número decimal      0        0.0       0.00 13146618.63           <NA>  86016500.7
+```
+
+`leading_zeros` cuenta los códigos que empiezan con cero y `total` suma las columnas de montos.
 
 ### Qué cambia `read` en los datos del MEF
 
