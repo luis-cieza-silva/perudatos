@@ -83,3 +83,48 @@ def serve() -> Iterator[FakeServer]:
     yield state
     httpd.shutdown()
     httpd.server_close()
+
+
+class FakeBcrp:
+    """State of :func:`serve_bcrp`: the responses by path and the requests received."""
+
+    def __init__(self) -> None:
+        self.responses: dict[str, bytes] = {}
+        self.blocked = 0  # how many of the next responses are the CDN HTML page
+        self.status = 200
+        self.paths: list[str] = []
+        self.url = ""
+
+
+@contextmanager
+def serve_bcrp(block_page: bytes) -> Iterator[FakeBcrp]:
+    """Imitates the BCRP API: JSON by path, or ``block_page`` (HTML with status 200) for
+    unknown paths and for the next ``blocked`` requests, as the BCRP CDN does."""
+    state = FakeBcrp()
+
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def do_GET(self):
+            state.paths.append(self.path)
+            if state.status != 200:
+                self.send_error(state.status)
+                return
+            body = state.responses.get(self.path)
+            if body is None or state.blocked > 0:
+                state.blocked = max(state.blocked - 1, 0)
+                body = block_page
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=UTF-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+    httpd = _QuietServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
+    state.url = f"http://127.0.0.1:{httpd.server_address[1]}"
+    yield state
+    httpd.shutdown()
+    httpd.server_close()

@@ -1,0 +1,27 @@
+{
+"config":
+{
+"title":"Balanza Comercial (valores FOB millones US$)",
+"series":
+[
+{
+"name":"Balanza Comercial (valores FOB millones US$) - Exportaciones",
+"dec":"0"
+}]
+},
+"periods":
+[
+{
+"name":"2022",
+"values":["66339.2298084972"]
+},
+{
+"name":"2023",
+"values":["66962.7154714681"]
+},
+{
+"name":"2024",
+"values":["76357.0677363122"]
+}
+]
+}

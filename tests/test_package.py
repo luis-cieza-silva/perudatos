@@ -27,3 +27,9 @@ def test_sample_files_keep_the_mef_quirks(fondes: Path, covid: Path):
     assert (f["SECTOR"] == " ").sum() > 0
     assert c["TIPO_RECURSO"].str.contains("[A-Z]").any()
     assert c["EJECUTORA_NOMBRE"].str.contains("FOLKLORE").any()
+
+
+def test_bcrp_module_is_importable():
+    from perudatos import bcrp
+
+    assert bcrp.__name__ == "perudatos.bcrp"

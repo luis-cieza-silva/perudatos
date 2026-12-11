@@ -1,0 +1,35 @@
+{
+"config":
+{
+"title":"Bolsas (índices)",
+"series":
+[
+{
+"name":"Bolsas (índices) - Dow Jones (var%)",
+"dec":"1"
+}]
+},
+"periods":
+[
+{
+"name":"29.Dic.99",
+"values":["0.06"]
+},
+{
+"name":"30.Dic.99",
+"values":["-0.27"]
+},
+{
+"name":"31.Dic.99",
+"values":["0.39"]
+},
+{
+"name":"03.Ene.00",
+"values":["-1.21"]
+},
+{
+"name":"04.Ene.00",
+"values":["-3.17"]
+}
+]
+}

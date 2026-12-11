@@ -2,6 +2,17 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones según [Semantic Versioning](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Agregado
+
+- Módulo `perudatos.bcrp` con `bcrp.read()`: descarga series de la API de estadísticas del BCRP y devuelve un DataFrame con `periodo` como fecha y una columna numérica por código, en el orden pedido.
+  - Inicio y fin como año, mes, trimestre (`"2020-T1"`), día o `datetime.date`; sin fechas, la serie completa sin los periodos vacíos de los extremos.
+  - `n.d.` a nulo; años de dos dígitos de las series diarias y trimestrales con su siglo.
+  - Errores claros para códigos que no existen, series de distinta periodicidad y meses en series trimestrales.
+  - Reintentos cuando el BCRP responde con una página HTML en lugar de los datos.
+- Nueva dependencia: `certifi`, para verificar el certificado del BCRP en instalaciones de Python sin su autoridad raíz.
+
 ## [0.2.0] - 2026-12-11
 
 ### Corregido

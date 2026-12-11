@@ -1,0 +1,35 @@
+{
+"config":
+{
+"title":"Índice de precios Lima Metropolitana (índice 2009 = 100) (descontinuada)",
+"series":
+[
+{
+"name":"Índice de precios Lima Metropolitana (índice 2009 = 100) (descontinuada) - IPC Sin Alimentos y Bebidas",
+"dec":"2"
+},
+{
+"name":"Balanza comercial - valores FOB (millones US$) - Exportaciones",
+"dec":"0"
+}]
+},
+"periods":
+[
+{
+"name":"Nov.2024",
+"values":["n.d.","7853.98936181742"]
+},
+{
+"name":"Dic.2024",
+"values":["n.d.","7069.26451387905"]
+},
+{
+"name":"Ene.2025",
+"values":["n.d.","7150.88190269197"]
+},
+{
+"name":"Feb.2025",
+"values":["n.d.","6507.65738488329"]
+}
+]
+}
