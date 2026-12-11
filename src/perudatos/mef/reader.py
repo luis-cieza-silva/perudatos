@@ -24,7 +24,9 @@ if TYPE_CHECKING:
     import pandas as pd
 
 PLAN_FILE = "plan.json"
-CONVERSIONS = frozenset({"amount_as_number", "integer", "date", "unknown_column_number"})
+CONVERSIONS = frozenset(
+    {"amount_as_number", "coordinate_as_number", "integer", "date", "unknown_column_number"}
+)
 
 
 def read(
@@ -142,7 +144,6 @@ def _typed(
     data = plan.apply(
         table.raw,
         the_plan,
-        date_format=schema.DATE_FORMAT,
         blanks_as_null=blanks_as_null,
         clean_text=clean_text,
     )
@@ -211,7 +212,7 @@ def _plan(table: _Table) -> plan.Plan:
     the_plan = plan.analyze(
         table.raw,
         schema.kind_of,
-        date_format=schema.DATE_FORMAT,
+        date_formats=schema.DATE_FORMATS,
         rules_version=schema.RULES_VERSION,
     )
     if stored is not None and table.cached is not None:
@@ -274,7 +275,7 @@ def _check_filter_value(name: str, value: Any, kind: str) -> None:
             f"La columna {name} es texto: escribe el valor entre comillas, "
             f"por ejemplo {{{name!r}: {str(value)!r}}}."
         )
-    if kind in ("amount", "integer") and (
+    if kind in ("amount", "coordinate", "integer") and (
         isinstance(value, str | bool) or not isinstance(value, int | float)
     ):
         raise PerudatosError(

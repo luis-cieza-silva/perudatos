@@ -159,7 +159,8 @@ El paquete corrige lo que impide leer bien los datos y no toca el contenido del 
 | códigos | `SECTOR`, `PLIEGO`, `META`, ubigeos, `TIPO_RECURSO` y demás códigos se leen como texto, con sus ceros a la izquierda y sus letras. No se rellenan | `raw=True` |
 | montos | `MONTO_*`, `MARCO_PRESUPUESTAL` y `SALDO_EJECUCION` como número decimal (`float64`) | `raw=True` |
 | años y meses | `ANO_EJE` y `MES_EJE` como enteros. `MES_EJE = 0` es el registro anual | `raw=True` |
-| fechas | `FECHA_*` como fecha (día/mes/año) | `raw=True` |
+| fechas | `FECHA_*`, `FEC_*` y las columnas con `_FEC_` en el nombre como fecha (día/mes/año) o como fecha y hora (año-mes-día hora:minuto:segundo). Cada columna usa el formato que cumplen todos sus valores; si ninguno, queda como texto | `raw=True` |
+| coordenadas | `LATITUD` y `LONGITUD` como número decimal (`float64`) | `raw=True` |
 | columnas sin regla | Como número solo si todos sus valores son números sin ceros a la izquierda; si no, como texto | `raw=True` |
 | vacíos | `""` y `" "` pasan a nulo | `blanks_as_null=False` los conserva |
 | texto | Apagada por defecto. Quita espacios al inicio y al final y cambia el espacio duro (`\xa0`) por uno normal | `clean_text=True` la activa |

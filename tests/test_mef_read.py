@@ -94,6 +94,64 @@ def test_date_with_unexpected_values_stays_text(tmp_path: Path):
     assert df.schema["FECHA_X"] == pl.String
 
 
+def test_reads_inversiones_dates_coordinates_and_ubigeo(inversiones: Path):
+    df = mef.read(inversiones, backend="polars")
+
+    assert df.shape == (176, 68)
+    assert df.columns[0] == "NIVEL"
+    assert df.schema["FECHA_REGISTRO"] == pl.Datetime
+    assert df.schema["FEC_INI_EJECUCION"] == pl.Datetime
+    assert df.schema["ULT_FEC_DECLA_ESTIM"] == pl.Datetime
+    assert df["FEC_REG_F9"].dt.hour().drop_nulls().gt(0).any()
+    assert df.schema["LATITUD"] == pl.Float64
+    assert df["LATITUD"].null_count() > 0
+    assert df["LATITUD"].drop_nulls().is_between(-19, 0).all()
+    assert df["UBIGEO"].str.starts_with("0").any()
+
+
+def test_inversiones_changes_name_each_date_format(inversiones: Path):
+    changes = mef.changes(inversiones)
+    dates = changes[changes["rule"] == "date"]
+
+    assert "FECHA_REGISTRO" in set(dates["column"])
+    assert dates["description"].str.contains("año-mes-día").all()
+    assert not changes["rule"].str.endswith("_skipped").any()
+    assert "LATITUD" in set(changes.loc[changes["rule"] == "coordinate_as_number", "column"])
+
+
+@pytest.mark.parametrize(
+    ("values", "expected"),
+    [
+        (["08/05/2026", " "], pl.Date),
+        (["2026-05-08 00:00:00", "2026-05-08 18:24:36"], pl.Datetime),
+        (["08/05/2026", "2026-05-08 00:00:00"], pl.String),
+    ],
+)
+def test_date_columns_keep_the_format_all_values_match(tmp_path: Path, values, expected):
+    csv = write_csv(tmp_path / "m.csv", [["FEC_X"], *[[v] for v in values]])
+
+    df = mef.read(csv, backend="polars")
+
+    assert df.schema["FEC_X"] == expected
+
+
+def test_coordinates_with_many_digits_become_numbers(tmp_path: Path):
+    csv = write_csv(tmp_path / "m.csv", [["LATITUD"], ["-13.233869415294627"], [""]])
+
+    df = mef.read(csv, backend="polars")
+
+    assert df["LATITUD"].to_list() == [-13.233869415294627, None]
+
+
+def test_datetime_column_filters_by_date(inversiones: Path):
+    day = dt.date(2025, 12, 29)
+
+    df = mef.read(inversiones, backend="polars", filters={"FECHA_REGISTRO": day})
+
+    assert df.height > 0
+    assert (df["FECHA_REGISTRO"].dt.date() == day).all()
+
+
 @pytest.mark.parametrize(
     ("values", "expected"),
     [
@@ -291,7 +349,7 @@ def test_no_memory_warning_when_it_fits(server, covid: Path, recwarn):
 
 def test_changes_record_types_and_blanks(fondes: Path):
     raw = pl.scan_csv(fondes, infer_schema=False, empty_string_is_null=False)
-    the_plan = plan.analyze(raw, schema.kind_of, date_format=schema.DATE_FORMAT, rules_version=1)
+    the_plan = plan.analyze(raw, schema.kind_of, date_formats=schema.DATE_FORMATS, rules_version=1)
 
     changes = plan.changes(the_plan, blanks_as_null=True, clean_text=False, dialect="x")
     by_rule = {(c.column, c.rule): c for c in changes}
@@ -306,7 +364,7 @@ def test_changes_record_types_and_blanks(fondes: Path):
 
 def test_changes_without_blank_rule_for_text_when_kept(fondes: Path):
     raw = pl.scan_csv(fondes, infer_schema=False, empty_string_is_null=False)
-    the_plan = plan.analyze(raw, schema.kind_of, date_format=schema.DATE_FORMAT, rules_version=1)
+    the_plan = plan.analyze(raw, schema.kind_of, date_formats=schema.DATE_FORMATS, rules_version=1)
 
     changes = plan.changes(the_plan, blanks_as_null=False, clean_text=False)
 
