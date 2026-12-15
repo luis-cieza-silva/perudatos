@@ -36,7 +36,7 @@ Los CSV no se incluyen en el repositorio. Archivos usados (Portal de Datos Abier
 
 - `https://fs.datosabiertos.mef.gob.pe/datastorefiles/2026-Gasto-FONDES.csv` (~1 MB)
 - `https://fs.datosabiertos.mef.gob.pe/datastorefiles/2022-Gasto-COVID-19.csv` (~72 MB)
-- `https://fs.datosabiertos.mef.gob.pe/datastorefiles/2023-Gasto.csv` (~9.1 GB)
+- `https://fs.datosabiertos.mef.gob.pe/datastorefiles/2026-Gasto-Diario.csv` (~9.4 GB)
 
 Los archivos del año en curso cambian con frecuencia; los resultados registran el tamaño en bytes de cada archivo medido.
 
@@ -50,4 +50,4 @@ Los archivos del año en curso cambian con frecuencia; los resultados registran 
 uv run python graficos.py
 ```
 
-Genera `../assets/tiempo.svg`, `../assets/disco.svg` y `../assets/codigos.svg` con la última corrida de `resultados/`. `tiempo.svg` va en el README y los otros dos en `BENCHMARKS.md`. Los tiempos de lectura y los códigos conservados salen del JSON; la descarga (~14 min a 11 MB/s), la conversión a Parquet y el tamaño de la copia en caché se midieron aparte con `2023-Gasto.csv` y están como constantes al inicio del script.
+Genera `../assets/tiempo.svg`, `../assets/disco.svg` y `../assets/codigos.svg` con la última corrida de `resultados/`. `tiempo.svg` va en el README y los otros dos en `BENCHMARKS.md`. Los tiempos de lectura y los códigos conservados salen del JSON; la descarga (~8.4 min a ~19 MB/s), la conversión a Parquet y el tamaño de la copia en caché se midieron aparte con `2026-Gasto-Diario.csv` y están como constantes al inicio del script.

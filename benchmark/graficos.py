@@ -3,7 +3,7 @@
 Uso: uv run python graficos.py [resultados/<corrida>.json]
 
 Escribe tres SVG en ../assets/. Los datos de lectura salen del JSON del benchmark;
-los de descarga y caché se midieron aparte con 2023-Gasto.csv y están abajo.
+los de descarga y caché se midieron aparte con 2026-Gasto-Diario.csv y están abajo.
 """
 
 import json
@@ -14,15 +14,16 @@ import matplotlib.pyplot as plt
 
 AQUI = Path(__file__).parent
 SALIDA = AQUI.parent / "assets"
-ARCHIVO = "2023-Gasto.csv"
+ARCHIVO = "2026-Gasto-Diario.csv"
 
-# Medido aparte con 2023-Gasto.csv (9.1 GB) el 2026-12-10 y 2026-12-11.
-DESCARGA_S = 14 * 60  # descarga completa desde el servidor del MEF, ~11 MB/s
-CONVERSION_S = 3  # CSV a Parquet crudo con perudatos (core.cache.csv_to_parquet)
-ANALISIS_S = 3  # pasada de reglas sobre la tabla, solo la primera vez
-LECTURA_S = 8  # Parquet a DataFrame de pandas con las reglas aplicadas
-CONSULTA_S = 1  # petición condicional al servidor (ETag), cota superior
-PARQUET_BYTES = 340_197_338  # copia en caché que deja perudatos
+# Medido aparte con 2026-Gasto-Diario.csv (9.4 GB) el 2026-12-15; mediana de 3 salvo la
+# descarga y la conversión, medidas una vez.
+DESCARGA_S = 506  # descarga completa desde el servidor del MEF, ~19 MB/s
+CONVERSION_S = 3  # CSV a Parquet crudo con perudatos (core.cache.csv_to_parquet): 2.6 s
+ANALISIS_S = 1  # pasada de reglas sobre la tabla, solo la primera vez: 0.6 s
+LECTURA_S = 4  # Parquet a DataFrame de pandas con las reglas aplicadas: 3.8 s
+CONSULTA_S = 1  # petición condicional al servidor (ETag), cota superior: 0.25 s
+PARQUET_BYTES = 349_891_471  # copia en caché que deja perudatos
 LECTURAS = 5
 
 PANDAS = "#9aa0a6"
@@ -100,7 +101,7 @@ def tiempo(d):
     ax.set_xlabel("lectura del mismo archivo")
     ax.set_ylabel("minutos acumulados")
     ax.set_title(
-        "Tiempo acumulado: leer 2023-Gasto.csv (9.1 GB) varias veces",
+        f"Tiempo acumulado: leer {ARCHIVO} ({d['csv_bytes'] / 1024**3:.1f} GB) varias veces",
         loc="left",
         fontsize=13,
         fontweight="bold",
@@ -109,7 +110,8 @@ def tiempo(d):
     ax.legend(frameon=False, loc="upper left")
     ax.grid(axis="y", color="#f1f3f4")
     nota = (
-        "pandas descarga el archivo en cada lectura (~14 min a 11 MB/s). perudatos lo descarga "
+        f"pandas descarga el archivo en cada lectura (~{DESCARGA_S / 60:.0f} min). "
+        "perudatos lo descarga "
         "una vez;\nlas siguientes lecturas consultan al servidor si cambió y leen la copia "
         f"local ({CONSULTA_S + LECTURA_S} s)."
     )
@@ -164,7 +166,7 @@ def main():
         "Códigos de PLIEGO con sus ceros a la izquierda",
         ["pd.read_csv", "mef.read"],
         [pct, 100],
-        [f"{pct:.1f} %", "100 %"],
+        [f"{pct:.1f} %" if pct >= 0.1 else f"{pct:.3f} %", "100 %"],
         f"pandas por defecto conserva {d['ceros_pandas']:,} de {d['ceros_total']:,}.".replace(
             ",", " "
         ),

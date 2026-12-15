@@ -4,20 +4,9 @@ Referencia de `perudatos.mef`, que lee los CSV del Portal de Datos Abiertos del 
 
 ## Alcance
 
-`perudatos` recibe la URL de un archivo publicado por una entidad pública, lo descarga, lo parsea con un motor columnar y aplica reglas de normalización deterministas por fuente. Devuelve un DataFrame de pandas (o de Polars) con tipos correctos y registra cada cambio aplicado.
+`mef.read()` recibe la URL de un CSV del [Portal de Datos Abiertos del MEF](https://datosabiertos.mef.gob.pe) o la ruta a uno local. Lo descarga, guarda una copia en caché y aplica las reglas del MEF. Devuelve un DataFrame de pandas (o de Polars) con tipos correctos y registra cada cambio, que se consulta con `mef.changes()`.
 
-El paquete no publica, aloja ni cataloga datos.
-
-### Por qué un paquete por fuentes y no un lector genérico
-
-Leer un CSV rápido ya lo resuelven pandas, Polars o DuckDB. Lo que no resuelven es el conocimiento de cada fuente. `perudatos` está hecho para fuentes concretas y codifica sus patrones:
-
-- **Esquemas:** columnas y estructuras de tabla que se repiten entre los archivos de una misma fuente.
-- **Tipos:** qué columnas son montos, fechas, años o identificadores, sin depender de la inferencia genérica.
-- **Códigos:** ubigeos, códigos presupuestales y otros identificadores que deben conservarse como texto con sus ceros a la izquierda.
-- **Formato:** encoding, separador, comillas y representación de vacíos propios de cada portal.
-
-Un archivo de una fuente soportada se lee con las reglas de esa fuente. Las columnas que esas reglas no conocen se leen como texto, o como número solo si ningún valor cambia. Las reglas del MEF están en el [README](../README.md#qué-corrige-en-los-datos-del-mef).
+El módulo no busca archivos. Para encontrar la URL de un archivo, usa [Datero](https://datero-hub.com) o el portal del MEF.
 
 ## Funciones
 
@@ -37,11 +26,11 @@ Un archivo de una fuente soportada se lee con las reglas de esa fuente. Las colu
 - `changes` recibe las mismas opciones que la lectura que quieres revisar. Cuenta las filas de todo el archivo, aunque la lectura haya usado `columns` o `filters`.
 - `summary` con una URL o ruta recorre todo el archivo sin cargarlo en memoria; en ese caso, `unique` es aproximado.
 
-Con un archivo grande, `read` muestra lo mismo que con uno chico. Con `2023-Gasto.csv` (9.1 GB):
+Con un archivo grande, `read` muestra lo mismo que con uno chico. Con `2026-Gasto-Diario.csv` (9.4 GB):
 
 ```
-Listo: 10 741 794 filas y 63 columnas.
-Cambios: 9 columnas convertidas a número o fecha, 23 369 586 vacíos a nulo. Detalle: mef.changes(url)
+Listo: 10 973 623 filas y 63 columnas.
+Cambios: 9 columnas convertidas a número o fecha, 23 261 358 vacíos a nulo. Detalle: mef.changes(url)
 ```
 
 ### Ejemplo de `mef.summary()`
@@ -57,6 +46,30 @@ FECHA_VIABILIDAD   fecha y hora    236        0.2 2001-08-15 00:00:00 2026-12-08
 ```
 
 `leading_zeros` cuenta los códigos que empiezan con cero y `total` suma las columnas de montos.
+
+## Qué hace con los datos
+
+El módulo corrige lo que impide leer bien los datos y no toca el contenido del texto salvo que se pida. Cada cambio aparece en `mef.changes(url)` con el número de filas afectadas.
+
+| regla | qué hace | cómo controlarla |
+|---|---|---|
+| formato | UTF-8, separado por comas y entre comillas. Tolera comillas sin escapar dentro de un valor | `raw=True` lo deja todo como texto |
+| códigos | `SECTOR`, `PLIEGO`, `META`, ubigeos, `TIPO_RECURSO` y demás códigos se leen como texto, con sus ceros a la izquierda y sus letras. No se rellenan | `raw=True` |
+| montos | `MONTO_*`, `MARCO_PRESUPUESTAL` y `SALDO_EJECUCION` como número decimal (`float64`) | `raw=True` |
+| años y meses | `ANO_EJE` y `MES_EJE` como enteros. `MES_EJE = 0` es el registro anual | `raw=True` |
+| fechas | `FECHA_*`, `FEC_*` y las columnas con `_FEC_` en el nombre como fecha (día/mes/año) o como fecha y hora (año-mes-día hora:minuto:segundo). Cada columna usa el formato que cumplen todos sus valores; si ninguno, queda como texto | `raw=True` |
+| coordenadas | `LATITUD` y `LONGITUD` como número decimal (`float64`) | `raw=True` |
+| columnas sin regla | Como número solo si todos sus valores son números sin ceros a la izquierda; si no, como texto | `raw=True` |
+| vacíos | `""` y `" "` pasan a nulo | `blanks_as_null=False` los conserva |
+| texto | Apagada por defecto. Quita espacios al inicio y al final y cambia el espacio duro (`\xa0`) por uno normal | `clean_text=True` la activa |
+
+### Problemas conocidos del origen
+
+El módulo no corrige:
+
+- `Ñ` publicada como `¥` en algunos nombres (`BA¥OS DEL INCA`).
+- Códigos con relleno `"0"` donde falta el dato.
+- En `DETALLE_INVERSIONES.csv`: coordenadas fuera del Perú (22 680 valores de `LONGITUD` y 180 de `LATITUD`), ubigeos incompletos (`"99"`, `"01"`) y valores imposibles en `AVANCE_FISICO` (hasta 217 378 466) y `NUM_HABITANTES_BENEF` (hasta 856 926 112).
 
 ## Caché
 
@@ -78,15 +91,15 @@ Las reglas de cada fuente se aplican al leer la copia, no al guardarla. Por eso 
 
 **Cuándo cambian los archivos.** Los del año en curso (por ejemplo, `2026-Gasto-FONDES.csv`) se actualizan seguido, a veces el mismo día. Los de años cerrados (`2023-Gasto.csv`) casi nunca cambian: en la práctica se descargan una vez.
 
-**Tiempos con `2023-Gasto.csv`:**
+**Tiempos con `2026-Gasto-Diario.csv`** (medidos el 2026-12-15, mediana de 3 salvo la descarga y la conversión):
 
 | paso | primera lectura | lecturas siguientes |
 |---|---|---|
 | consultar al servidor | — | menos de 1 s |
-| descargar 9.1 GB | ~14 min | — |
+| descargar 9.4 GB | ~8.4 min (a ~19 MB/s) | — |
 | convertir a Parquet | 3 s | — |
-| analizar la tabla (comprobar reglas y contar filas afectadas) | menos de 3 s | — (se guarda con la copia) |
-| cargar la tabla completa en pandas | 8 s | 8 s, o menos con `columns=` o `filters=` |
+| analizar la tabla (comprobar reglas y contar filas afectadas) | menos de 1 s | — (se guarda con la copia) |
+| cargar la tabla completa en pandas | 4 s | 4 s, o menos con `columns=` o `filters=` |
 
 Con un archivo chico como `2026-Gasto-FONDES.csv` (962 KB), todo toma menos de un segundo. La comparación con leer el CSV directo con pandas está en [BENCHMARKS.md](../BENCHMARKS.md).
 

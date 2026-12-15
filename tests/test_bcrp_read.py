@@ -136,6 +136,70 @@ def test_no_data_in_range(bcrp_api: FakeBcrp, capsys: pytest.CaptureFixture[str]
     assert "no tiene datos" in capsys.readouterr().out
 
 
+# --- changes ----------------------------------------------------------------------------
+
+
+def test_changes_lists_every_rule_by_column(bcrp_api: FakeBcrp):
+    _serve(bcrp_api, MONTHLY, "mensual")
+    found = bcrp.changes("PN38714BM-PN01288PM", "2024-11", "2025-02")
+
+    assert list(found.columns) == ["column", "rule", "rows", "description"]
+    rules = list(zip(found["column"], found["rule"], strict=True))
+    assert rules == [
+        ("", "layout"),
+        ("periodo", "period_as_date"),
+        ("PN38714BM", "value_as_number"),
+        ("PN01288PM", "value_as_number"),
+        ("PN01288PM", "missing_to_null"),
+    ]
+    missing = found[found["rule"] == "missing_to_null"].iloc[0]
+    assert missing["rows"] == 4
+    assert "'Nov.2024' → 2024-11-01" in found["description"].iloc[1]
+
+
+def test_changes_counts_non_numeric_values_and_dropped_periods(bcrp_api: FakeBcrp):
+    end = dt.date.today().year
+    bcrp_api.responses[f"/PM40027BA/json/1900/{end}"] = _payload(
+        ["1950", "1951", "1952", "1953"], [["n.d."], ["1.5"], ["s.i."], ["n.d."]]
+    )
+    found = bcrp.changes("PM40027BA").set_index("rule")
+    assert found.loc["missing_to_null", "rows"] == 2
+    assert found.loc["non_numeric_to_null", "rows"] == 1
+    assert found.loc["empty_periods_dropped", "rows"] == 3
+    assert found.loc["empty_periods_dropped", "column"] == ""
+
+
+def test_changes_explains_two_digit_years(bcrp_api: FakeBcrp):
+    _serve(bcrp_api, "/PN39030BQ/json/1998-3/2001-2", "trimestral")
+    found = bcrp.changes("PN39030BQ", "1998-T3", "2001-T2")
+    period = found[found["rule"] == "period_as_date"]["description"].iloc[0]
+    assert "siglo" in period
+
+
+def test_read_points_to_the_matching_changes_call(
+    bcrp_api: FakeBcrp, capsys: pytest.CaptureFixture[str]
+):
+    _serve(bcrp_api, MONTHLY, "mensual")
+    bcrp.read(["PN38714BM", "PN01288PM"], "2024-11", "2025-02")
+    out = capsys.readouterr().out
+    assert 'Detalle: bcrp.changes(["PN38714BM", "PN01288PM"], "2024-11", "2025-02")' in out
+
+
+def test_read_without_changes_still_points_to_the_detail(
+    bcrp_api: FakeBcrp, capsys: pytest.CaptureFixture[str]
+):
+    _serve(bcrp_api, "/PM40027BA/json/2022/2024", "anual")
+    bcrp.read("PM40027BA", 2022, 2024)
+    out = capsys.readouterr().out
+    assert 'Sin cambios en los valores. Detalle: bcrp.changes("PM40027BA", 2022, 2024)' in out
+
+
+def test_changes_does_not_print(bcrp_api: FakeBcrp, capsys: pytest.CaptureFixture[str]):
+    _serve(bcrp_api, MONTHLY, "mensual")
+    bcrp.changes("PN38714BM-PN01288PM", "2024-11", "2025-02")
+    assert capsys.readouterr().out == ""
+
+
 # --- the CDN page and errors -----------------------------------------------------------
 
 
