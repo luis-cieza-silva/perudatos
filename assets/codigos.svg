@@ -38,11 +38,11 @@ z
    </g>
    <g id="patch_3">
     <path d="M 82.72625 76.648033 
-L 83.60503 76.648033 
-L 83.60503 30.149969 
+L 82.731369 76.648033 
+L 82.731369 30.149969 
 L 82.72625 30.149969 
 z
-" clip-path="url(#pb322c495f0)" style="fill: #9aa0a6"/>
+" clip-path="url(#p3e91e2bb24)" style="fill: #9aa0a6"/>
    </g>
    <g id="patch_4">
     <path d="M 82.72625 161.189969 
@@ -50,7 +50,7 @@ L 340.264712 161.189969
 L 340.264712 114.691904 
 L 82.72625 114.691904 
 z
-" clip-path="url(#pb322c495f0)" style="fill: #c8102e"/>
+" clip-path="url(#p3e91e2bb24)" style="fill: #c8102e"/>
    </g>
    <g id="matplotlib.axis_1"/>
    <g id="matplotlib.axis_2">
@@ -68,7 +68,7 @@ z
     </g>
    </g>
    <g id="text_3">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #9aa0a6" x="88.755799" y="56.516189" transform="rotate(-0 88.755799 56.516189)">0.3 %</text>
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #9aa0a6" x="87.882138" y="56.516189" transform="rotate(-0 87.882138 56.516189)">0.002 %</text>
    </g>
    <g id="text_4">
     <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #c8102e" x="345.415481" y="141.058124" transform="rotate(-0 345.415481 141.058124)">100 %</text>
@@ -78,11 +78,11 @@ z
    </g>
   </g>
   <g id="text_6">
-   <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #5f6368" x="33.04625" y="199.296484" transform="rotate(-0 33.04625 199.296484)">pandas por defecto conserva 5 853 de 1 715 302.</text>
+   <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #5f6368" x="33.04625" y="199.296484" transform="rotate(-0 33.04625 199.296484)">pandas por defecto conserva 37 de 1 861 543.</text>
   </g>
  </g>
  <defs>
-  <clipPath id="pb322c495f0">
+  <clipPath id="p3e91e2bb24">
    <rect x="82.72625" y="23.597969" width="334.8" height="144.144"/>
   </clipPath>
  </defs>

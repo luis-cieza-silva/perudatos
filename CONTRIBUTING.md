@@ -1,6 +1,6 @@
 # Contribuir a perudatos
 
-Si encuentras un archivo que se lee mal, abre un issue con su URL y lo que esperabas ver. Para cambios de código, lee primero esta guía.
+Si encuentras un archivo o una serie que se lee mal, abre un issue con su URL o código y lo que esperabas ver. Para cambios de código, lee primero esta guía.
 
 ## Preparar el entorno
 
@@ -22,7 +22,7 @@ uv run ruff format --check .
 uv run pytest
 ```
 
-Las pruebas usan archivos de muestra pequeños en `tests/datos/` (menos de 1 MB cada uno) y un servidor HTTP local; no descargan nada del MEF. Los archivos de varios GB no van al repositorio.
+Las pruebas usan archivos de muestra pequeños en `tests/datos/` (menos de 1 MB cada uno) y un servidor HTTP local que imita a cada fuente; no se conectan al MEF ni al BCRP. Los archivos de varios GB no van al repositorio.
 
 El benchmark es un proyecto aparte, en `benchmark/`. Cómo correrlo está en [`benchmark/README.md`](benchmark/README.md).
 
@@ -30,15 +30,25 @@ El benchmark es un proyecto aparte, en `benchmark/`. Cómo correrlo está en [`b
 
 Abre un issue antes de escribir código, con:
 
-- la entidad y el portal donde publica los archivos;
-- dos o tres URLs de ejemplo, de tamaños distintos;
-- qué sale mal al leerlos con pandas: códigos sin ceros, montos como texto, fechas, encoding, separador.
+- la entidad y el portal o la API donde publica sus datos;
+- dos o tres URLs o códigos de ejemplo, de tamaños distintos;
+- qué sale mal al leerlos con pandas: códigos sin ceros, montos como texto, fechas, encoding, separador, estructura de la respuesta.
 
-Una fuente es un módulo nuevo junto a `mef/`, con su `schema` (columnas, tipos y formato) y su `reader`. Lo común a cualquier archivo va en `core/`; si una fuente necesita algo que `core/` no tiene, se discute en el issue.
+Una fuente es un módulo nuevo junto a `mef/` y `bcrp/`, con su `schema` (columnas, tipos y formato) y su `reader`. Lo común a varias fuentes va en `core/`; si una fuente necesita algo que `core/` no tiene, se discute en el issue.
+
+### Lo que todo módulo ofrece
+
+Para que todas las fuentes se usen igual, cada módulo nuevo trae:
+
+- `read(...)`, que devuelve un DataFrame de pandas, o de Polars con `backend="polars"`, e incluye `raw=True` para leer sin transformaciones, todo como texto.
+- `changes(...)`, con los mismos argumentos de la fuente que `read()`, que devuelve un DataFrame con una fila por cambio y las columnas `column`, `rule`, `rows` y `description` (`core/changes.py`).
+- Un mensaje al leer: filas o periodos leídos, un resumen de los cambios y la llamada a `changes()` que da el detalle.
+- Mensajes y errores en español, que dicen qué hacer.
+- Pruebas con muestras reales de la fuente, sin conexión.
 
 ## Arquitectura
 
-Un núcleo compartido y un módulo por fuente. El núcleo resuelve lo común a cualquier archivo; cada módulo solo declara las convenciones de su fuente.
+Un núcleo compartido y un módulo por fuente. El núcleo resuelve lo común a varias fuentes; cada módulo declara las convenciones de la suya.
 
 ```
 perudatos/
@@ -54,10 +64,10 @@ perudatos/
 │   └── reader       # read, changes y summary
 └── bcrp/
     ├── schema       # códigos, periodicidades y etiquetas de periodo del BCRP
-    └── reader       # read: consulta a la API, sin caché
+    └── reader       # read y changes: consulta a la API, sin caché
 ```
 
-Flujo de lectura:
+Flujo de lectura de un archivo del MEF:
 
 ```
 URL ─► descarga ─► parseo (dialecto de la fuente) ─► caché (Parquet, texto crudo) ─► reglas de la fuente ─► DataFrame + cambios
@@ -65,9 +75,15 @@ URL ─► descarga ─► parseo (dialecto de la fuente) ─► caché (Parquet
                                                             └────── lecturas siguientes ───────┘
 ```
 
+Flujo de una consulta al BCRP, sin caché porque las respuestas pesan pocos KB:
+
+```
+códigos ─► consulta a la API (reintentos si responde HTML) ─► JSON ─► reglas de la fuente ─► DataFrame
+```
+
 ## Diseño
 
-- **Transformaciones explícitas.** Ningún valor cambia sin quedar registrado en `mef.changes()` (por ejemplo, una columna de códigos leída como texto para conservar ceros a la izquierda, o el conteo de filas con montos vacíos).
+- **Transformaciones explícitas.** Ningún valor cambia sin quedar registrado en `changes()` (por ejemplo, una columna de códigos leída como texto para conservar ceros a la izquierda, o el conteo de `n.d.` convertidos a nulo). Cada lectura imprime un resumen y la llamada a `changes()` que da el detalle.
 - **Modo crudo.** `raw=True` lee sin transformaciones, para comparar con el archivo original.
 - **Reglas deterministas.** Las normalizaciones son reglas escritas a mano por fuente; no se usan modelos de IA.
 - **Superficie mínima.** Pocas funciones públicas; sin abstracciones que no tengan un uso actual.
@@ -82,6 +98,7 @@ URL ─► descarga ─► parseo (dialecto de la fuente) ─► caché (Parquet
 | motor de lectura | Polars |
 | salida por defecto | pandas (con pyarrow) |
 | progreso de descarga | tqdm |
+| certificados HTTPS | certifi |
 | caché | Apache Parquet |
 | entorno y empaquetado | uv |
 | lint y formato | Ruff |

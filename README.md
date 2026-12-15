@@ -5,35 +5,49 @@
 [![CI](https://github.com/luis-cieza-silva/perudatos/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/luis-cieza-silva/perudatos/actions/workflows/ci.yml)
 [![Licencia](https://img.shields.io/pypi/l/perudatos)](https://github.com/luis-cieza-silva/perudatos/blob/main/LICENSE)
 
-Lee con una línea los archivos que publican las entidades públicas del Perú. Empieza por los CSV del MEF: montos como números, códigos con sus ceros a la izquierda y una copia local que se actualiza sola cuando el MEF cambia el archivo. También descarga las series estadísticas del BCRP, con fechas reales en lugar de `"Ene.2020"`.
+**Datos de fuentes peruanas, listos para analizar, en una línea de Python.**
 
-<img src="https://raw.githubusercontent.com/luis-cieza-silva/perudatos/main/assets/tiempo.svg" alt="Tiempo acumulado en 5 lecturas de 2023-Gasto.csv: 72 minutos con pd.read_csv(url), 15 minutos con mef.read(url)" width="100%">
-
-Detalle de las mediciones en [BENCHMARKS.md](https://github.com/luis-cieza-silva/perudatos/blob/main/BENCHMARKS.md).
-
-> **Estado: v0.3.0.** Incluye los módulos `perudatos.mef` y `perudatos.bcrp`. Próximas fuentes: SUNAT, INEI. La API puede cambiar hasta la versión 1.0.
-
-## Puntos fuertes
-
-- **Códigos con sus ceros.** Ubigeos, `PLIEGO` y los demás códigos quedan como texto: `081306`, no `81306.0`.
-- **Descarga una sola vez.** Guarda una copia comprimida (324 MB en lugar de 9.1 GB) y vuelve a descargar solo si el MEF actualizó el archivo.
-- **Tipos correctos sin configurar nada.** Montos como número, años y meses como entero, fechas como fecha y vacíos como nulo.
-- **Nada cambia en silencio.** `mef.changes(url)` lista cada cambio y cuántas filas tocó.
-
-Con `pandas`, los códigos pierden los ceros a la izquierda:
+`perudatos` descarga, lee y convierte en tabla los datos que publican las entidades públicas del Perú. Descarga cada archivo una sola vez, lee CSV de varios GB en segundos, resiste las fallas de cada fuente y avisa de todo lo que cambia en los datos. Empieza con el MEF y el BCRP, y cada fuente nueva se suma con la misma forma de uso.
 
 ```python
-import pandas as pd
-from perudatos import mef
+from perudatos import bcrp, mef
 
-url = "https://fs.datosabiertos.mef.gob.pe/datastorefiles/DETALLE_INVERSIONES.csv"
+#mef
+gasto = mef.read("https://fs.datosabiertos.mef.gob.pe/datastorefiles/2026-Gasto-FONDES.csv")
 
-pd.read_csv(url)["UBIGEO"].unique()[:6]
-# [ 81306.  10401. 100601.  80910. 100801. 160202.]
-
-mef.read(url)["UBIGEO"].unique()[:6]
-# ['081306', '010401', '100601', '080910', '100801', '160202']
+#bcrp
+inflacion = bcrp.read("PN01273PM", 2026)
 ```
+
+| módulo | fuente | qué lee | referencia |
+|---|---|---|---|
+| `perudatos.mef` | Portal de Datos Abiertos del MEF | archivos CSV, desde su URL o desde tu disco | [guía del módulo MEF](https://github.com/luis-cieza-silva/perudatos/blob/main/guia/mef.md) |
+| `perudatos.bcrp` | API de estadísticas del BCRP | series diarias, mensuales, trimestrales y anuales, desde su código | [guía del módulo BCRP](https://github.com/luis-cieza-silva/perudatos/blob/main/guia/bcrp.md) |
+
+> **Estado: v0.3.0.** Incluye los módulos `perudatos.mef` y `perudatos.bcrp`; vendrán más fuentes. La API puede cambiar hasta la versión 1.0.
+
+## Por qué
+
+Analizar el presupuesto público o la inflación del Perú empieza casi siempre igual: horas de preparar datos antes de la primera pregunta.
+
+El CSV del gasto diario de 2026 pesa 9.4 GB. `pd.read_csv(url)` lo descarga entero cada vez que lo lees, y leerlo desde el disco ocupa más de 11 GB de memoria. En los CSV del MEF, los códigos pierden sus ceros (el ubigeo `081306` pasa a `81306.0`) y los vacíos quedan como texto. La API del BCRP responde un JSON que `pd.read_json` no convierte en tabla, con periodos como `"Ene.2026"`, que pandas no entiende, o `"T3.25"`, que pandas convierte sin avisar en el 3 de enero del año 1. A veces, en lugar de los datos, responde una página HTML.
+
+Cada analista resuelve esto por su cuenta, con un script que deja de funcionar cuando la fuente cambia. `perudatos` lo resuelve una vez, fuente por fuente, con pruebas sobre muestras reales de cada una.
+
+| beneficio | qué hace | ejemplo de uso |
+|---|---|---|
+| **Una línea por fuente** | Descarga, lee y entrega un DataFrame de pandas (o de Polars), con la misma forma de uso en cada fuente | `mef.read(url)`, `bcrp.read("PN01273PM", 2026)` |
+| **Descarga una sola vez** | Guarda una copia local comprimida y vuelve a descargar solo si la fuente actualizó el archivo. Comprobarlo tarda menos de un segundo | 5 lecturas de `2026-Gasto-Diario.csv`: 9 min, frente a 44 min con `pd.read_csv(url)`. La copia ocupa 334 MB en lugar de 9.4 GB |
+| **Lectura rápida, también de lo que ya descargaste** | Lee y transforma con Polars, también un CSV que ya está en tu disco, y entrega la tabla con sus tipos | `2026-Gasto-Diario.csv` desde el disco: 21 s y 9.2 GB de memoria, frente a 54 s y 12.2 GB con `pd.read_csv` y los tipos declarados a mano |
+| **Archivos más grandes que tu memoria** | Estima la memoria antes de cargar una tabla, avisa si no va a entrar y trae solo las columnas y filas que pides | El gasto de Ayacucho dentro de `2026-Gasto-Diario.csv`: 416 156 filas en 3.9 s, con 2 GB de memoria |
+| **Tipos correctos sin configurar nada** | Cada fuente tiene reglas escritas a mano para sus códigos, montos, fechas y vacíos. No adivina: los lectores genéricos fallan o leen mal estos archivos | Ubigeo `'081306'`, no `81306.0`. Periodo `"T3.25"` como 2025-07-01 |
+| **Resiste las fallas de la fuente** | Retoma una descarga cortada desde donde quedó, revisa el espacio en disco antes de descargar, usa la copia local si no hay internet y reintenta cuando el BCRP responde HTML | Una descarga de 9.4 GB que se corta en el 80 % continúa desde ahí |
+| **Detecta lo que la fuente no avisa** | Convierte en errores claros, en español, los casos en que la fuente devuelve datos incompletos sin decirlo | La API del BCRP descarta en silencio las series de otra periodicidad; `bcrp.read` da un error que lo explica |
+| **Nada cambia en silencio** | Cada lectura resume lo que cambió en los datos. `changes()`, con los mismos argumentos que `read()`, lo detalla en cualquier fuente, y `raw=True` devuelve el original | `bcrp.changes("PN01273PM", 2026)` lista cada regla, por columna, con los valores que tocó |
+
+<img src="https://raw.githubusercontent.com/luis-cieza-silva/perudatos/main/assets/tiempo.svg" alt="Tiempo acumulado en 5 lecturas de 2026-Gasto-Diario.csv: 44 minutos con pd.read_csv(url), 9 minutos con mef.read(url)" width="100%">
+
+Por dentro: Polars para leer y transformar, Parquet para la copia local, peticiones HTTP condicionales (`ETag` y `Last-Modified`) para saber si un archivo cambió y descargas por rangos para retomarlas. Las mediciones están en [BENCHMARKS.md](https://github.com/luis-cieza-silva/perudatos/blob/main/BENCHMARKS.md) y la arquitectura en [CONTRIBUTING.md](https://github.com/luis-cieza-silva/perudatos/blob/main/CONTRIBUTING.md#arquitectura).
 
 ## Instalación
 
@@ -43,7 +57,9 @@ pip install perudatos
 
 Requiere Python 3.11 o superior. Instala Polars, pandas, pyarrow, tqdm y certifi.
 
-## Uso rápido
+## Uso
+
+### Archivos del MEF
 
 ```python
 from perudatos import mef
@@ -66,7 +82,7 @@ ANCASH     84402.9
 Name: COSTO_ACTUALIZADO, dtype: float64
 ```
 
-`inversiones` es un DataFrame de pandas. Para archivos grandes, trae solo lo que necesitas:
+Para archivos grandes, trae solo lo que necesitas:
 
 ```python
 ayacucho = mef.read(
@@ -78,56 +94,30 @@ ayacucho = mef.read(
 mef.changes(url)                 # qué se cambió y en cuántas filas
 mef.summary(inversiones)         # columnas, tipos, vacíos, valores únicos, mínimos y máximos
 mef.read(url, raw=True)          # el archivo tal cual, todas las columnas como texto
-mef.read(url, backend="polars")  # DataFrame de Polars
+mef.read("datos/2026-Gasto-Diario.csv") # un CSV que ya descargaste
 ```
 
-La API está en inglés, como la de pandas y Polars; los mensajes y errores, en español. Todas las opciones están en la [guía del módulo MEF](https://github.com/luis-cieza-silva/perudatos/blob/main/guia/mef.md).
+Las reglas que aplica a cada columna, los problemas conocidos de los archivos y el funcionamiento de la caché están en la [guía del módulo MEF](https://github.com/luis-cieza-silva/perudatos/blob/main/guia/mef.md).
 
-## Series del BCRP
+### Series del BCRP
 
 ```python
 from perudatos import bcrp
 
-bcrp.read("PN38714BM-PN01273PM", "2020-01", "2024-12")
+bcrp.read("PN38714BM-PN01273PM", "2025-01", "2026-10")
 ```
 ```
-Listo: 60 periodos y 2 series (mensual).
+Listo: 22 periodos y 2 series (mensual).
   PN38714BM: Balanza comercial - valores FOB (millones US$) - Exportaciones
   PN01273PM: Índice de precios Lima Metropolitana (var% 12 meses) - IPC
-Sin cambios en los valores.
+Sin cambios en los valores. Detalle: bcrp.changes("PN38714BM-PN01273PM", "2025-01", "2026-10")
 ```
 
-Una columna `periodo` con fechas y una columna por código, con `n.d.` como nulo. Acepta años, meses, trimestres (`"2020-T1"`) o días, y la serie completa si no se dan fechas. Detalle en la [guía del módulo BCRP](https://github.com/luis-cieza-silva/perudatos/blob/main/guia/bcrp.md).
-
-## Qué corrige en los datos del MEF
-
-El paquete corrige lo que impide leer bien los datos y no toca el contenido del texto salvo que se pida. Cada cambio aparece en `mef.changes(url)` con el número de filas afectadas.
-
-| regla | qué hace | cómo controlarla |
-|---|---|---|
-| formato | UTF-8, separado por comas y entre comillas. Tolera comillas sin escapar dentro de un valor | `raw=True` lo deja todo como texto |
-| códigos | `SECTOR`, `PLIEGO`, `META`, ubigeos, `TIPO_RECURSO` y demás códigos se leen como texto, con sus ceros a la izquierda y sus letras. No se rellenan | `raw=True` |
-| montos | `MONTO_*`, `MARCO_PRESUPUESTAL` y `SALDO_EJECUCION` como número decimal (`float64`) | `raw=True` |
-| años y meses | `ANO_EJE` y `MES_EJE` como enteros. `MES_EJE = 0` es el registro anual | `raw=True` |
-| fechas | `FECHA_*`, `FEC_*` y las columnas con `_FEC_` en el nombre como fecha (día/mes/año) o como fecha y hora (año-mes-día hora:minuto:segundo). Cada columna usa el formato que cumplen todos sus valores; si ninguno, queda como texto | `raw=True` |
-| coordenadas | `LATITUD` y `LONGITUD` como número decimal (`float64`) | `raw=True` |
-| columnas sin regla | Como número solo si todos sus valores son números sin ceros a la izquierda; si no, como texto | `raw=True` |
-| vacíos | `""` y `" "` pasan a nulo | `blanks_as_null=False` los conserva |
-| texto | Apagada por defecto. Quita espacios al inicio y al final y cambia el espacio duro (`\xa0`) por uno normal | `clean_text=True` la activa |
-
-Problemas conocidos del origen que el paquete no corrige:
-
-- `Ñ` publicada como `¥` en algunos nombres (`BA¥OS DEL INCA`).
-- Códigos con relleno `"0"` donde falta el dato.
-- En `DETALLE_INVERSIONES.csv`: coordenadas fuera del Perú (22 680 valores de `LONGITUD` y 180 de `LATITUD`), ubigeos incompletos (`"99"`, `"01"`) y valores imposibles en `AVANCE_FISICO` (hasta 217 378 466) y `NUM_HABITANTES_BENEF` (hasta 856 926 112).
-
-## Caché
-
-La primera lectura de un link descarga el archivo y guarda una copia en Parquet en la carpeta de caché del sistema. Las siguientes le preguntan al servidor si el archivo cambió (`ETag` y `Last-Modified`), lo que tarda menos de un segundo, y vuelven a descargar solo si el MEF lo actualizó. La variable de entorno `PERUDATOS_CACHE` cambia la carpeta; para liberar espacio o forzar una descarga nueva, bórrala. Cada situación, los tiempos de cada paso y la carpeta de cada sistema operativo están en la [guía del módulo MEF](https://github.com/luis-cieza-silva/perudatos/blob/main/guia/mef.md#caché).
+Devuelve una columna `periodo` con fechas y una columna por código, con `n.d.` como nulo. Acepta años, meses, trimestres (`"2026-T1"`) o días, y la serie completa si no se dan fechas. Cada llamada consulta la API: no guarda copia. Todas las opciones y las reglas están en la [guía del módulo BCRP](https://github.com/luis-cieza-silva/perudatos/blob/main/guia/bcrp.md).
 
 ## Encontrar archivos
 
-`perudatos` no busca archivos ni series. Para encontrar la URL de un archivo o el código de una serie del BCRP sin programar, usa [Datero](https://datero-hub.com), un buscador de datos abiertos del Perú.
+`perudatos` no publica, aloja ni busca datos: lee lo que cada entidad publica, a partir de una URL o un código. Para encontrar la URL de un archivo o el código de una serie del BCRP sin programar, usa [Datero](https://datero-hub.com), un buscador de datos abiertos del Perú.
 
 ## Contribuir
 

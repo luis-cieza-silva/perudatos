@@ -1,0 +1,2726 @@
+{
+ "fecha": "2026-12-15T02:56:03",
+ "maquina": {
+  "cpu": "Apple M5 Pro",
+  "nucleos": 15,
+  "ram_gb": 24.0,
+  "sistema": "Darwin 27.2.0",
+  "python": "3.12.13",
+  "versiones": {
+   "pandas": "3.1.2",
+   "pyarrow": "26.0.1",
+   "polars": "2.2.0",
+   "duckdb": "2.0.1",
+   "pyspark": "4.3.0",
+   "java": "openjdk version \"17.0.21.1\" 2026-11-17"
+  }
+ },
+ "corridas": [
+  {
+   "archivo": "2026-Gasto-FONDES.csv",
+   "bytes": 985167,
+   "escenario": "A",
+   "motor": "pandas",
+   "medidas": [
+    {
+     "arranque_s": 0.201,
+     "segundos": 0.014,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "str",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 92,
+     "total_s": 0.31
+    },
+    {
+     "arranque_s": 0.154,
+     "segundos": 0.004,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "str",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 101,
+     "total_s": 0.24
+    },
+    {
+     "arranque_s": 0.154,
+     "segundos": 0.004,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "str",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 79,
+     "total_s": 0.24
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-FONDES.csv",
+   "bytes": 985167,
+   "escenario": "A",
+   "motor": "pandas-pyarrow",
+   "medidas": [
+    {
+     "arranque_s": 0.156,
+     "segundos": 0.017,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "str",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 104,
+     "total_s": 0.25
+    },
+    {
+     "arranque_s": 0.156,
+     "segundos": 0.007,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "str",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 104,
+     "total_s": 0.24
+    },
+    {
+     "arranque_s": 0.153,
+     "segundos": 0.006,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "str",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 104,
+     "total_s": 0.24
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-FONDES.csv",
+   "bytes": 985167,
+   "escenario": "A",
+   "motor": "polars",
+   "medidas": [
+    {
+     "arranque_s": 0.053,
+     "segundos": 0.039,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "String",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 52,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.052,
+     "segundos": 0.004,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "String",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 79,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.053,
+     "segundos": 0.004,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "String",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 65,
+     "total_s": 0.12
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-FONDES.csv",
+   "bytes": 985167,
+   "escenario": "A",
+   "motor": "duckdb",
+   "medidas": [
+    {
+     "arranque_s": 0.035,
+     "segundos": 0.085,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "VARCHAR",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 68,
+     "total_s": 0.19
+    },
+    {
+     "arranque_s": 0.035,
+     "segundos": 0.038,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "VARCHAR",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 58,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.033,
+     "segundos": 0.038,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "VARCHAR",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 58,
+     "total_s": 0.12
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-FONDES.csv",
+   "bytes": 985167,
+   "escenario": "A",
+   "motor": "pyspark",
+   "medidas": [
+    {
+     "arranque_s": 2.709,
+     "segundos": 1.668,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 614,
+     "total_s": 4.87
+    },
+    {
+     "arranque_s": 1.927,
+     "segundos": 1.456,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 609,
+     "total_s": 3.87
+    },
+    {
+     "arranque_s": 1.922,
+     "segundos": 1.45,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 606,
+     "total_s": 3.86
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-FONDES.csv",
+   "bytes": 985167,
+   "escenario": "B",
+   "motor": "pandas",
+   "medidas": [
+    {
+     "arranque_s": 0.161,
+     "segundos": 0.006,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 101,
+     "total_s": 0.25
+    },
+    {
+     "arranque_s": 0.153,
+     "segundos": 0.006,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 102,
+     "total_s": 0.24
+    },
+    {
+     "arranque_s": 0.154,
+     "segundos": 0.006,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 102,
+     "total_s": 0.24
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-FONDES.csv",
+   "bytes": 985167,
+   "escenario": "B",
+   "motor": "pandas-pyarrow",
+   "medidas": [
+    {
+     "arranque_s": 0.154,
+     "segundos": 0.014,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 104,
+     "total_s": 0.24
+    },
+    {
+     "arranque_s": 0.156,
+     "segundos": 0.009,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 104,
+     "total_s": 0.24
+    },
+    {
+     "arranque_s": 0.158,
+     "segundos": 0.009,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 104,
+     "total_s": 0.24
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-FONDES.csv",
+   "bytes": 985167,
+   "escenario": "B",
+   "motor": "polars",
+   "medidas": [
+    {
+     "arranque_s": 0.053,
+     "segundos": 0.004,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "String",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 76,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.052,
+     "segundos": 0.004,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "String",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 79,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.054,
+     "segundos": 0.004,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "String",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 77,
+     "total_s": 0.12
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-FONDES.csv",
+   "bytes": 985167,
+   "escenario": "B",
+   "motor": "duckdb",
+   "medidas": [
+    {
+     "arranque_s": 0.035,
+     "segundos": 0.021,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "VARCHAR",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 66,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.035,
+     "segundos": 0.02,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "VARCHAR",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 67,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.034,
+     "segundos": 0.02,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "VARCHAR",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 66,
+     "total_s": 0.12
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-FONDES.csv",
+   "bytes": 985167,
+   "escenario": "B",
+   "motor": "pyspark",
+   "medidas": [
+    {
+     "arranque_s": 1.966,
+     "segundos": 1.452,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 600,
+     "total_s": 3.91
+    },
+    {
+     "arranque_s": 2.064,
+     "segundos": 1.327,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 594,
+     "total_s": 3.89
+    },
+    {
+     "arranque_s": 1.932,
+     "segundos": 1.41,
+     "metricas": {
+      "filas": 1166,
+      "columnas": 53,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 29
+     },
+     "error": null,
+     "pico_mb": 574,
+     "total_s": 3.83
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-FONDES.csv",
+   "bytes": 985167,
+   "escenario": "C",
+   "motor": "pandas",
+   "medidas": [
+    {
+     "arranque_s": 0.172,
+     "segundos": 0.021,
+     "metricas": {
+      "filas": 1166,
+      "parquet_bytes": 94097
+     },
+     "error": null,
+     "pico_mb": 92,
+     "total_s": 0.24
+    },
+    {
+     "arranque_s": 0.169,
+     "segundos": 0.01,
+     "metricas": {
+      "filas": 1166,
+      "parquet_bytes": 94097
+     },
+     "error": null,
+     "pico_mb": 101,
+     "total_s": 0.24
+    },
+    {
+     "arranque_s": 0.168,
+     "segundos": 0.01,
+     "metricas": {
+      "filas": 1166,
+      "parquet_bytes": 94097
+     },
+     "error": null,
+     "pico_mb": 104,
+     "total_s": 0.25
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-FONDES.csv",
+   "bytes": 985167,
+   "escenario": "C",
+   "motor": "pandas-pyarrow",
+   "medidas": [
+    {
+     "arranque_s": 0.16,
+     "segundos": 0.015,
+     "metricas": {
+      "filas": 1166,
+      "parquet_bytes": 94097
+     },
+     "error": null,
+     "pico_mb": 105,
+     "total_s": 0.24
+    },
+    {
+     "arranque_s": 0.165,
+     "segundos": 0.013,
+     "metricas": {
+      "filas": 1166,
+      "parquet_bytes": 94097
+     },
+     "error": null,
+     "pico_mb": 106,
+     "total_s": 0.25
+    },
+    {
+     "arranque_s": 0.161,
+     "segundos": 0.013,
+     "metricas": {
+      "filas": 1166,
+      "parquet_bytes": 94097
+     },
+     "error": null,
+     "pico_mb": 106,
+     "total_s": 0.24
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-FONDES.csv",
+   "bytes": 985167,
+   "escenario": "C",
+   "motor": "polars",
+   "medidas": [
+    {
+     "arranque_s": 0.055,
+     "segundos": 0.017,
+     "metricas": {
+      "filas": 1166,
+      "parquet_bytes": 68978
+     },
+     "error": null,
+     "pico_mb": 57,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.054,
+     "segundos": 0.006,
+     "metricas": {
+      "filas": 1166,
+      "parquet_bytes": 68978
+     },
+     "error": null,
+     "pico_mb": 75,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.053,
+     "segundos": 0.006,
+     "metricas": {
+      "filas": 1166,
+      "parquet_bytes": 68978
+     },
+     "error": null,
+     "pico_mb": 82,
+     "total_s": 0.12
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-FONDES.csv",
+   "bytes": 985167,
+   "escenario": "C",
+   "motor": "duckdb",
+   "medidas": [
+    {
+     "arranque_s": 0.035,
+     "segundos": 0.024,
+     "metricas": {
+      "filas": 1166,
+      "parquet_bytes": 87301
+     },
+     "error": null,
+     "pico_mb": 68,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.036,
+     "segundos": 0.022,
+     "metricas": {
+      "filas": 1166,
+      "parquet_bytes": 87301
+     },
+     "error": null,
+     "pico_mb": 67,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.037,
+     "segundos": 0.021,
+     "metricas": {
+      "filas": 1166,
+      "parquet_bytes": 87301
+     },
+     "error": null,
+     "pico_mb": 68,
+     "total_s": 0.12
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-FONDES.csv",
+   "bytes": 985167,
+   "escenario": "C",
+   "motor": "pyspark",
+   "medidas": [
+    {
+     "arranque_s": 2.096,
+     "segundos": 1.717,
+     "metricas": {
+      "filas": 1166,
+      "parquet_bytes": 79475
+     },
+     "error": null,
+     "pico_mb": 616,
+     "total_s": 4.3
+    },
+    {
+     "arranque_s": 1.916,
+     "segundos": 1.694,
+     "metricas": {
+      "filas": 1166,
+      "parquet_bytes": 79475
+     },
+     "error": null,
+     "pico_mb": 618,
+     "total_s": 4.09
+    },
+    {
+     "arranque_s": 2.077,
+     "segundos": 1.785,
+     "metricas": {
+      "filas": 1166,
+      "parquet_bytes": 79475
+     },
+     "error": null,
+     "pico_mb": 610,
+     "total_s": 4.35
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-FONDES.csv",
+   "bytes": 985167,
+   "escenario": "D",
+   "motor": "pandas",
+   "medidas": [
+    {
+     "arranque_s": 0.172,
+     "segundos": 0.063,
+     "metricas": {
+      "grupos": 23,
+      "total": 86016500.7
+     },
+     "error": null,
+     "pico_mb": 104,
+     "total_s": 0.3
+    },
+    {
+     "arranque_s": 0.156,
+     "segundos": 0.013,
+     "metricas": {
+      "grupos": 23,
+      "total": 86016500.7
+     },
+     "error": null,
+     "pico_mb": 104,
+     "total_s": 0.24
+    },
+    {
+     "arranque_s": 0.155,
+     "segundos": 0.013,
+     "metricas": {
+      "grupos": 23,
+      "total": 86016500.7
+     },
+     "error": null,
+     "pico_mb": 104,
+     "total_s": 0.25
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-FONDES.csv",
+   "bytes": 985167,
+   "escenario": "D",
+   "motor": "pandas-pyarrow",
+   "medidas": [
+    {
+     "arranque_s": 0.165,
+     "segundos": 0.015,
+     "metricas": {
+      "grupos": 23,
+      "total": 86016500.7
+     },
+     "error": null,
+     "pico_mb": 97,
+     "total_s": 0.24
+    },
+    {
+     "arranque_s": 0.163,
+     "segundos": 0.013,
+     "metricas": {
+      "grupos": 23,
+      "total": 86016500.7
+     },
+     "error": null,
+     "pico_mb": 104,
+     "total_s": 0.24
+    },
+    {
+     "arranque_s": 0.153,
+     "segundos": 0.013,
+     "metricas": {
+      "grupos": 23,
+      "total": 86016500.7
+     },
+     "error": null,
+     "pico_mb": 104,
+     "total_s": 0.25
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-FONDES.csv",
+   "bytes": 985167,
+   "escenario": "D",
+   "motor": "polars",
+   "medidas": [
+    {
+     "arranque_s": 0.053,
+     "segundos": 0.012,
+     "metricas": {
+      "grupos": 23,
+      "total": 86016500.7
+     },
+     "error": null,
+     "pico_mb": 68,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.054,
+     "segundos": 0.003,
+     "metricas": {
+      "grupos": 23,
+      "total": 86016500.7
+     },
+     "error": null,
+     "pico_mb": 78,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.054,
+     "segundos": 0.003,
+     "metricas": {
+      "grupos": 23,
+      "total": 86016500.7
+     },
+     "error": null,
+     "pico_mb": 52,
+     "total_s": 0.12
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-FONDES.csv",
+   "bytes": 985167,
+   "escenario": "D",
+   "motor": "duckdb",
+   "medidas": [
+    {
+     "arranque_s": 0.035,
+     "segundos": 0.017,
+     "metricas": {
+      "grupos": 23,
+      "total": 86016500.7
+     },
+     "error": null,
+     "pico_mb": 56,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.041,
+     "segundos": 0.014,
+     "metricas": {
+      "grupos": 23,
+      "total": 86016500.7
+     },
+     "error": null,
+     "pico_mb": 56,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.035,
+     "segundos": 0.012,
+     "metricas": {
+      "grupos": 23,
+      "total": 86016500.7
+     },
+     "error": null,
+     "pico_mb": 14,
+     "total_s": 0.12
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-FONDES.csv",
+   "bytes": 985167,
+   "escenario": "D",
+   "motor": "pyspark",
+   "medidas": [
+    {
+     "arranque_s": 1.908,
+     "segundos": 1.677,
+     "metricas": {
+      "grupos": 23,
+      "total": 86016500.7
+     },
+     "error": null,
+     "pico_mb": 602,
+     "total_s": 4.06
+    },
+    {
+     "arranque_s": 1.912,
+     "segundos": 1.577,
+     "metricas": {
+      "grupos": 23,
+      "total": 86016500.7
+     },
+     "error": null,
+     "pico_mb": 606,
+     "total_s": 3.98
+    },
+    {
+     "arranque_s": 1.972,
+     "segundos": 1.537,
+     "metricas": {
+      "grupos": 23,
+      "total": 86016500.7
+     },
+     "error": null,
+     "pico_mb": 603,
+     "total_s": 4.01
+    }
+   ]
+  },
+  {
+   "archivo": "2022-Gasto-COVID-19.csv",
+   "bytes": 75262103,
+   "escenario": "A",
+   "motor": "pandas",
+   "medidas": [
+    {
+     "arranque_s": 0.166,
+     "segundos": 0.069,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 63,
+      "codigo_tipo": "int64",
+      "codigo_con_ceros": 13177,
+      "alfanum_tipo": "str",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 274,
+     "total_s": 0.3
+    },
+    {
+     "arranque_s": 0.155,
+     "segundos": 0.03,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 63,
+      "codigo_tipo": "int64",
+      "codigo_con_ceros": 13177,
+      "alfanum_tipo": "str",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 298,
+     "total_s": 0.24
+    },
+    {
+     "arranque_s": 0.154,
+     "segundos": 0.03,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 63,
+      "codigo_tipo": "int64",
+      "codigo_con_ceros": 13177,
+      "alfanum_tipo": "str",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 320,
+     "total_s": 0.24
+    }
+   ]
+  },
+  {
+   "archivo": "2022-Gasto-COVID-19.csv",
+   "bytes": 75262103,
+   "escenario": "A",
+   "motor": "pandas-pyarrow",
+   "medidas": [
+    {
+     "arranque_s": 0.154,
+     "segundos": 0.028,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 63,
+      "codigo_tipo": "int64",
+      "codigo_con_ceros": 13177,
+      "alfanum_tipo": "str",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 359,
+     "total_s": 0.24
+    },
+    {
+     "arranque_s": 0.153,
+     "segundos": 0.028,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 63,
+      "codigo_tipo": "int64",
+      "codigo_con_ceros": 13177,
+      "alfanum_tipo": "str",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 348,
+     "total_s": 0.25
+    },
+    {
+     "arranque_s": 0.155,
+     "segundos": 0.029,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 63,
+      "codigo_tipo": "int64",
+      "codigo_con_ceros": 13177,
+      "alfanum_tipo": "str",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 325,
+     "total_s": 0.24
+    }
+   ]
+  },
+  {
+   "archivo": "2022-Gasto-COVID-19.csv",
+   "bytes": 75262103,
+   "escenario": "A",
+   "motor": "polars",
+   "medidas": [
+    {
+     "arranque_s": 0.054,
+     "segundos": 0.013,
+     "metricas": {},
+     "error": "ComputeError: could not parse `\"A\"` as dtype `i64` at column 'TIPO_RECURSO' (column number 42)",
+     "pico_mb": 110,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.052,
+     "segundos": 0.011,
+     "metricas": {},
+     "error": "ComputeError: could not parse `\"A\"` as dtype `i64` at column 'TIPO_RECURSO' (column number 42)",
+     "pico_mb": 139,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.052,
+     "segundos": 0.011,
+     "metricas": {},
+     "error": "ComputeError: could not parse `\"A\"` as dtype `i64` at column 'TIPO_RECURSO' (column number 42)",
+     "pico_mb": 144,
+     "total_s": 0.12
+    }
+   ]
+  },
+  {
+   "archivo": "2022-Gasto-COVID-19.csv",
+   "bytes": 75262103,
+   "escenario": "A",
+   "motor": "duckdb",
+   "medidas": [
+    {
+     "arranque_s": 0.034,
+     "segundos": 0.052,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 1
+     },
+     "error": null,
+     "pico_mb": 87,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.034,
+     "segundos": 0.056,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 1
+     },
+     "error": null,
+     "pico_mb": 87,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.052,
+     "segundos": 0.058,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 1
+     },
+     "error": null,
+     "pico_mb": 42,
+     "total_s": 0.18
+    }
+   ]
+  },
+  {
+   "archivo": "2022-Gasto-COVID-19.csv",
+   "bytes": 75262103,
+   "escenario": "A",
+   "motor": "pyspark",
+   "medidas": [
+    {
+     "arranque_s": 1.959,
+     "segundos": 2.137,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 63,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 27823,
+      "alfanum_tipo": "string",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 1635,
+     "total_s": 4.62
+    },
+    {
+     "arranque_s": 2.018,
+     "segundos": 2.214,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 63,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 27823,
+      "alfanum_tipo": "string",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 1867,
+     "total_s": 4.75
+    },
+    {
+     "arranque_s": 1.876,
+     "segundos": 2.219,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 63,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 27823,
+      "alfanum_tipo": "string",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 2034,
+     "total_s": 4.6
+    }
+   ]
+  },
+  {
+   "archivo": "2022-Gasto-COVID-19.csv",
+   "bytes": 75262103,
+   "escenario": "B",
+   "motor": "pandas",
+   "medidas": [
+    {
+     "arranque_s": 0.166,
+     "segundos": 0.2,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 63,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 27823,
+      "alfanum_tipo": "string",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 326,
+     "total_s": 0.43
+    },
+    {
+     "arranque_s": 0.156,
+     "segundos": 0.199,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 63,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 27823,
+      "alfanum_tipo": "string",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 284,
+     "total_s": 0.43
+    },
+    {
+     "arranque_s": 0.156,
+     "segundos": 0.197,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 63,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 27823,
+      "alfanum_tipo": "string",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 283,
+     "total_s": 0.42
+    }
+   ]
+  },
+  {
+   "archivo": "2022-Gasto-COVID-19.csv",
+   "bytes": 75262103,
+   "escenario": "B",
+   "motor": "pandas-pyarrow",
+   "medidas": [
+    {
+     "arranque_s": 0.158,
+     "segundos": 0.03,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 63,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 27823,
+      "alfanum_tipo": "string",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 344,
+     "total_s": 0.24
+    },
+    {
+     "arranque_s": 0.153,
+     "segundos": 0.029,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 63,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 27823,
+      "alfanum_tipo": "string",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 337,
+     "total_s": 0.24
+    },
+    {
+     "arranque_s": 0.166,
+     "segundos": 0.029,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 63,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 27823,
+      "alfanum_tipo": "string",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 273,
+     "total_s": 0.24
+    }
+   ]
+  },
+  {
+   "archivo": "2022-Gasto-COVID-19.csv",
+   "bytes": 75262103,
+   "escenario": "B",
+   "motor": "polars",
+   "medidas": [
+    {
+     "arranque_s": 0.059,
+     "segundos": 0.022,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 63,
+      "codigo_tipo": "String",
+      "codigo_con_ceros": 27823,
+      "alfanum_tipo": "String",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 52,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.053,
+     "segundos": 0.022,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 63,
+      "codigo_tipo": "String",
+      "codigo_con_ceros": 27823,
+      "alfanum_tipo": "String",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 63,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.054,
+     "segundos": 0.023,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 63,
+      "codigo_tipo": "String",
+      "codigo_con_ceros": 27823,
+      "alfanum_tipo": "String",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 56,
+     "total_s": 0.12
+    }
+   ]
+  },
+  {
+   "archivo": "2022-Gasto-COVID-19.csv",
+   "bytes": 75262103,
+   "escenario": "B",
+   "motor": "duckdb",
+   "medidas": [
+    {
+     "arranque_s": 0.034,
+     "segundos": 0.134,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 63,
+      "codigo_tipo": "VARCHAR",
+      "codigo_con_ceros": 27823,
+      "alfanum_tipo": "VARCHAR",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 285,
+     "total_s": 0.25
+    },
+    {
+     "arranque_s": 0.036,
+     "segundos": 0.14,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 63,
+      "codigo_tipo": "VARCHAR",
+      "codigo_con_ceros": 27823,
+      "alfanum_tipo": "VARCHAR",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 280,
+     "total_s": 0.24
+    },
+    {
+     "arranque_s": 0.036,
+     "segundos": 0.143,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 63,
+      "codigo_tipo": "VARCHAR",
+      "codigo_con_ceros": 27823,
+      "alfanum_tipo": "VARCHAR",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 278,
+     "total_s": 0.24
+    }
+   ]
+  },
+  {
+   "archivo": "2022-Gasto-COVID-19.csv",
+   "bytes": 75262103,
+   "escenario": "B",
+   "motor": "pyspark",
+   "medidas": [
+    {
+     "arranque_s": 2.088,
+     "segundos": 2.172,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 63,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 27823,
+      "alfanum_tipo": "string",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 1400,
+     "total_s": 4.75
+    },
+    {
+     "arranque_s": 2.082,
+     "segundos": 2.187,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 63,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 27823,
+      "alfanum_tipo": "string",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 1372,
+     "total_s": 4.79
+    },
+    {
+     "arranque_s": 1.908,
+     "segundos": 2.323,
+     "metricas": {
+      "filas": 77915,
+      "columnas": 63,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 27823,
+      "alfanum_tipo": "string",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 1594,
+     "total_s": 4.74
+    }
+   ]
+  },
+  {
+   "archivo": "2022-Gasto-COVID-19.csv",
+   "bytes": 75262103,
+   "escenario": "C",
+   "motor": "pandas",
+   "medidas": [
+    {
+     "arranque_s": 0.165,
+     "segundos": 0.281,
+     "metricas": {
+      "filas": 77915,
+      "parquet_bytes": 2213325
+     },
+     "error": null,
+     "pico_mb": 285,
+     "total_s": 0.49
+    },
+    {
+     "arranque_s": 0.164,
+     "segundos": 0.28,
+     "metricas": {
+      "filas": 77915,
+      "parquet_bytes": 2213325
+     },
+     "error": null,
+     "pico_mb": 282,
+     "total_s": 0.48
+    },
+    {
+     "arranque_s": 0.153,
+     "segundos": 0.279,
+     "metricas": {
+      "filas": 77915,
+      "parquet_bytes": 2213325
+     },
+     "error": null,
+     "pico_mb": 289,
+     "total_s": 0.48
+    }
+   ]
+  },
+  {
+   "archivo": "2022-Gasto-COVID-19.csv",
+   "bytes": 75262103,
+   "escenario": "C",
+   "motor": "pandas-pyarrow",
+   "medidas": [
+    {
+     "arranque_s": 0.154,
+     "segundos": 0.126,
+     "metricas": {
+      "filas": 77915,
+      "parquet_bytes": 2213325
+     },
+     "error": null,
+     "pico_mb": 352,
+     "total_s": 0.37
+    },
+    {
+     "arranque_s": 0.155,
+     "segundos": 0.121,
+     "metricas": {
+      "filas": 77915,
+      "parquet_bytes": 2213325
+     },
+     "error": null,
+     "pico_mb": 349,
+     "total_s": 0.37
+    },
+    {
+     "arranque_s": 0.165,
+     "segundos": 0.119,
+     "metricas": {
+      "filas": 77915,
+      "parquet_bytes": 2213325
+     },
+     "error": null,
+     "pico_mb": 353,
+     "total_s": 0.37
+    }
+   ]
+  },
+  {
+   "archivo": "2022-Gasto-COVID-19.csv",
+   "bytes": 75262103,
+   "escenario": "C",
+   "motor": "polars",
+   "medidas": [
+    {
+     "arranque_s": 0.054,
+     "segundos": 0.029,
+     "metricas": {
+      "filas": 77915,
+      "parquet_bytes": 1528339
+     },
+     "error": null,
+     "pico_mb": 92,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.051,
+     "segundos": 0.029,
+     "metricas": {
+      "filas": 77915,
+      "parquet_bytes": 1528339
+     },
+     "error": null,
+     "pico_mb": 148,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.052,
+     "segundos": 0.028,
+     "metricas": {
+      "filas": 77915,
+      "parquet_bytes": 1528339
+     },
+     "error": null,
+     "pico_mb": 135,
+     "total_s": 0.12
+    }
+   ]
+  },
+  {
+   "archivo": "2022-Gasto-COVID-19.csv",
+   "bytes": 75262103,
+   "escenario": "C",
+   "motor": "duckdb",
+   "medidas": [
+    {
+     "arranque_s": 0.034,
+     "segundos": 0.137,
+     "metricas": {
+      "filas": 77915,
+      "parquet_bytes": 2074698
+     },
+     "error": null,
+     "pico_mb": 411,
+     "total_s": 0.25
+    },
+    {
+     "arranque_s": 0.036,
+     "segundos": 0.136,
+     "metricas": {
+      "filas": 77915,
+      "parquet_bytes": 2074698
+     },
+     "error": null,
+     "pico_mb": 410,
+     "total_s": 0.25
+    },
+    {
+     "arranque_s": 0.036,
+     "segundos": 0.14,
+     "metricas": {
+      "filas": 77915,
+      "parquet_bytes": 2074698
+     },
+     "error": null,
+     "pico_mb": 417,
+     "total_s": 0.25
+    }
+   ]
+  },
+  {
+   "archivo": "2022-Gasto-COVID-19.csv",
+   "bytes": 75262103,
+   "escenario": "C",
+   "motor": "pyspark",
+   "medidas": [
+    {
+     "arranque_s": 1.982,
+     "segundos": 2.057,
+     "metricas": {
+      "filas": 77915,
+      "parquet_bytes": 2613213
+     },
+     "error": null,
+     "pico_mb": 1094,
+     "total_s": 4.53
+    },
+    {
+     "arranque_s": 1.951,
+     "segundos": 2.173,
+     "metricas": {
+      "filas": 77915,
+      "parquet_bytes": 2613213
+     },
+     "error": null,
+     "pico_mb": 1576,
+     "total_s": 4.62
+    },
+    {
+     "arranque_s": 1.876,
+     "segundos": 2.138,
+     "metricas": {
+      "filas": 77915,
+      "parquet_bytes": 2613213
+     },
+     "error": null,
+     "pico_mb": 1406,
+     "total_s": 4.52
+    }
+   ]
+  },
+  {
+   "archivo": "2022-Gasto-COVID-19.csv",
+   "bytes": 75262103,
+   "escenario": "D",
+   "motor": "pandas",
+   "medidas": [
+    {
+     "arranque_s": 0.158,
+     "segundos": 0.018,
+     "metricas": {
+      "grupos": 25,
+      "total": 5300984618.76
+     },
+     "error": null,
+     "pico_mb": 108,
+     "total_s": 0.24
+    },
+    {
+     "arranque_s": 0.157,
+     "segundos": 0.015,
+     "metricas": {
+      "grupos": 25,
+      "total": 5300984618.76
+     },
+     "error": null,
+     "pico_mb": 109,
+     "total_s": 0.24
+    },
+    {
+     "arranque_s": 0.152,
+     "segundos": 0.015,
+     "metricas": {
+      "grupos": 25,
+      "total": 5300984618.76
+     },
+     "error": null,
+     "pico_mb": 110,
+     "total_s": 0.25
+    }
+   ]
+  },
+  {
+   "archivo": "2022-Gasto-COVID-19.csv",
+   "bytes": 75262103,
+   "escenario": "D",
+   "motor": "pandas-pyarrow",
+   "medidas": [
+    {
+     "arranque_s": 0.168,
+     "segundos": 0.016,
+     "metricas": {
+      "grupos": 25,
+      "total": 5300984618.76
+     },
+     "error": null,
+     "pico_mb": 97,
+     "total_s": 0.24
+    },
+    {
+     "arranque_s": 0.155,
+     "segundos": 0.015,
+     "metricas": {
+      "grupos": 25,
+      "total": 5300984618.76
+     },
+     "error": null,
+     "pico_mb": 109,
+     "total_s": 0.24
+    },
+    {
+     "arranque_s": 0.157,
+     "segundos": 0.016,
+     "metricas": {
+      "grupos": 25,
+      "total": 5300984618.76
+     },
+     "error": null,
+     "pico_mb": 109,
+     "total_s": 0.25
+    }
+   ]
+  },
+  {
+   "archivo": "2022-Gasto-COVID-19.csv",
+   "bytes": 75262103,
+   "escenario": "D",
+   "motor": "polars",
+   "medidas": [
+    {
+     "arranque_s": 0.054,
+     "segundos": 0.006,
+     "metricas": {
+      "grupos": 25,
+      "total": 5300984618.76
+     },
+     "error": null,
+     "pico_mb": 79,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.053,
+     "segundos": 0.004,
+     "metricas": {
+      "grupos": 25,
+      "total": 5300984618.76
+     },
+     "error": null,
+     "pico_mb": 81,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.053,
+     "segundos": 0.004,
+     "metricas": {
+      "grupos": 25,
+      "total": 5300984618.76
+     },
+     "error": null,
+     "pico_mb": 82,
+     "total_s": 0.12
+    }
+   ]
+  },
+  {
+   "archivo": "2022-Gasto-COVID-19.csv",
+   "bytes": 75262103,
+   "escenario": "D",
+   "motor": "duckdb",
+   "medidas": [
+    {
+     "arranque_s": 0.035,
+     "segundos": 0.013,
+     "metricas": {
+      "grupos": 25,
+      "total": 5300984618.76
+     },
+     "error": null,
+     "pico_mb": 57,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.035,
+     "segundos": 0.013,
+     "metricas": {
+      "grupos": 25,
+      "total": 5300984618.76
+     },
+     "error": null,
+     "pico_mb": 14,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.035,
+     "segundos": 0.013,
+     "metricas": {
+      "grupos": 25,
+      "total": 5300984618.76
+     },
+     "error": null,
+     "pico_mb": 56,
+     "total_s": 0.12
+    }
+   ]
+  },
+  {
+   "archivo": "2022-Gasto-COVID-19.csv",
+   "bytes": 75262103,
+   "escenario": "D",
+   "motor": "pyspark",
+   "medidas": [
+    {
+     "arranque_s": 1.925,
+     "segundos": 1.439,
+     "metricas": {
+      "grupos": 25,
+      "total": 5300984618.76
+     },
+     "error": null,
+     "pico_mb": 603,
+     "total_s": 3.85
+    },
+    {
+     "arranque_s": 1.958,
+     "segundos": 1.565,
+     "metricas": {
+      "grupos": 25,
+      "total": 5300984618.76
+     },
+     "error": null,
+     "pico_mb": 591,
+     "total_s": 4.02
+    },
+    {
+     "arranque_s": 1.887,
+     "segundos": 1.561,
+     "metricas": {
+      "grupos": 25,
+      "total": 5300984618.76
+     },
+     "error": null,
+     "pico_mb": 595,
+     "total_s": 3.94
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-Diario.csv",
+   "bytes": 10071196885,
+   "escenario": "A",
+   "motor": "pandas",
+   "medidas": [
+    {
+     "arranque_s": 0.161,
+     "segundos": 27.02,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "object",
+      "codigo_con_ceros": 37,
+      "alfanum_tipo": "object",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 14180,
+     "total_s": 27.63
+    },
+    {
+     "arranque_s": 0.256,
+     "segundos": 27.543,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "object",
+      "codigo_con_ceros": 37,
+      "alfanum_tipo": "object",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 12134,
+     "total_s": 28.2
+    },
+    {
+     "arranque_s": 0.252,
+     "segundos": 28.216,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "object",
+      "codigo_con_ceros": 37,
+      "alfanum_tipo": "object",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 11380,
+     "total_s": 28.88
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-Diario.csv",
+   "bytes": 10071196885,
+   "escenario": "A",
+   "motor": "pandas-pyarrow",
+   "medidas": [
+    {
+     "arranque_s": 0.252,
+     "segundos": 17.829,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "str",
+      "codigo_con_ceros": 1861543,
+      "alfanum_tipo": "str",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 11930,
+     "total_s": 18.57
+    },
+    {
+     "arranque_s": 0.304,
+     "segundos": 18.14,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "str",
+      "codigo_con_ceros": 1861543,
+      "alfanum_tipo": "str",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 11727,
+     "total_s": 19.04
+    },
+    {
+     "arranque_s": 0.233,
+     "segundos": 17.45,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "str",
+      "codigo_con_ceros": 1861543,
+      "alfanum_tipo": "str",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 11993,
+     "total_s": 18.15
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-Diario.csv",
+   "bytes": 10071196885,
+   "escenario": "A",
+   "motor": "polars",
+   "medidas": [
+    {
+     "arranque_s": 0.14,
+     "segundos": 4.556,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "Int64",
+      "codigo_con_ceros": 0,
+      "alfanum_tipo": "String",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 10412,
+     "total_s": 4.9
+    },
+    {
+     "arranque_s": 0.085,
+     "segundos": 4.909,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "Int64",
+      "codigo_con_ceros": 0,
+      "alfanum_tipo": "String",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 9664,
+     "total_s": 5.24
+    },
+    {
+     "arranque_s": 0.086,
+     "segundos": 4.709,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "Int64",
+      "codigo_con_ceros": 0,
+      "alfanum_tipo": "String",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 9705,
+     "total_s": 4.99
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-Diario.csv",
+   "bytes": 10071196885,
+   "escenario": "A",
+   "motor": "duckdb",
+   "medidas": [
+    {
+     "arranque_s": 0.062,
+     "segundos": 0.811,
+     "metricas": {},
+     "error": "ConversionException: Conversion Error: CSV Error on Line: 2540737",
+     "pico_mb": 3729,
+     "total_s": 0.92
+    },
+    {
+     "arranque_s": 0.033,
+     "segundos": 0.83,
+     "metricas": {},
+     "error": "ConversionException: Conversion Error: CSV Error on Line: 2540737",
+     "pico_mb": 3903,
+     "total_s": 0.93
+    },
+    {
+     "arranque_s": 0.035,
+     "segundos": 0.811,
+     "metricas": {},
+     "error": "ConversionException: Conversion Error: CSV Error on Line: 2540737",
+     "pico_mb": 3981,
+     "total_s": 0.92
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-Diario.csv",
+   "bytes": 10071196885,
+   "escenario": "A",
+   "motor": "pyspark",
+   "medidas": [
+    {
+     "arranque_s": 2.898,
+     "segundos": 15.583,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 1861543,
+      "alfanum_tipo": "string",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 7038,
+     "total_s": 19.07
+    },
+    {
+     "arranque_s": 2.493,
+     "segundos": 15.592,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 1861543,
+      "alfanum_tipo": "string",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 8647,
+     "total_s": 18.69
+    },
+    {
+     "arranque_s": 2.457,
+     "segundos": 16.533,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 1861543,
+      "alfanum_tipo": "string",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 5957,
+     "total_s": 19.57
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-Diario.csv",
+   "bytes": 10071196885,
+   "escenario": "B",
+   "motor": "pandas",
+   "medidas": [
+    {
+     "arranque_s": 0.232,
+     "segundos": 52.234,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 1861543,
+      "alfanum_tipo": "string",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 10659,
+     "total_s": 53.06
+    },
+    {
+     "arranque_s": 0.284,
+     "segundos": 54.529,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 1861543,
+      "alfanum_tipo": "string",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 12474,
+     "total_s": 55.44
+    },
+    {
+     "arranque_s": 0.28,
+     "segundos": 53.849,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 1861543,
+      "alfanum_tipo": "string",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 12480,
+     "total_s": 54.75
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-Diario.csv",
+   "bytes": 10071196885,
+   "escenario": "B",
+   "motor": "pandas-pyarrow",
+   "medidas": [
+    {
+     "arranque_s": 0.279,
+     "segundos": 35.363,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 1861543,
+      "alfanum_tipo": "string",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 11410,
+     "total_s": 36.34
+    },
+    {
+     "arranque_s": 0.319,
+     "segundos": 47.655,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 1861543,
+      "alfanum_tipo": "string",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 11241,
+     "total_s": 48.87
+    },
+    {
+     "arranque_s": 0.325,
+     "segundos": 25.053,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 1861543,
+      "alfanum_tipo": "string",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 11671,
+     "total_s": 26.1
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-Diario.csv",
+   "bytes": 10071196885,
+   "escenario": "B",
+   "motor": "polars",
+   "medidas": [
+    {
+     "arranque_s": 0.129,
+     "segundos": 4.682,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "String",
+      "codigo_con_ceros": 1861543,
+      "alfanum_tipo": "String",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 10748,
+     "total_s": 4.95
+    },
+    {
+     "arranque_s": 0.083,
+     "segundos": 4.998,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "String",
+      "codigo_con_ceros": 1861543,
+      "alfanum_tipo": "String",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 10065,
+     "total_s": 5.22
+    },
+    {
+     "arranque_s": 0.083,
+     "segundos": 5.197,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "String",
+      "codigo_con_ceros": 1861543,
+      "alfanum_tipo": "String",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 9462,
+     "total_s": 5.48
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-Diario.csv",
+   "bytes": 10071196885,
+   "escenario": "B",
+   "motor": "duckdb",
+   "medidas": [
+    {
+     "arranque_s": 0.065,
+     "segundos": 3.943,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "VARCHAR",
+      "codigo_con_ceros": 1861543,
+      "alfanum_tipo": "VARCHAR",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 8657,
+     "total_s": 4.2
+    },
+    {
+     "arranque_s": 0.046,
+     "segundos": 3.967,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "VARCHAR",
+      "codigo_con_ceros": 1861543,
+      "alfanum_tipo": "VARCHAR",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 8616,
+     "total_s": 4.28
+    },
+    {
+     "arranque_s": 0.047,
+     "segundos": 3.817,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "VARCHAR",
+      "codigo_con_ceros": 1861543,
+      "alfanum_tipo": "VARCHAR",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 8686,
+     "total_s": 4.11
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-Diario.csv",
+   "bytes": 10071196885,
+   "escenario": "B",
+   "motor": "pyspark",
+   "medidas": [
+    {
+     "arranque_s": 3.065,
+     "segundos": 15.918,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 1861543,
+      "alfanum_tipo": "string",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 6043,
+     "total_s": 19.56
+    },
+    {
+     "arranque_s": 2.632,
+     "segundos": 16.048,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 1861543,
+      "alfanum_tipo": "string",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 6436,
+     "total_s": 19.24
+    },
+    {
+     "arranque_s": 2.65,
+     "segundos": 16.912,
+     "metricas": {
+      "filas": 10973623,
+      "columnas": 63,
+      "codigo_tipo": "string",
+      "codigo_con_ceros": 1861543,
+      "alfanum_tipo": "string",
+      "alfanum_nulos": 0
+     },
+     "error": null,
+     "pico_mb": 5584,
+     "total_s": 20.18
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-Diario.csv",
+   "bytes": 10071196885,
+   "escenario": "C",
+   "motor": "pandas",
+   "medidas": [
+    {
+     "arranque_s": 0.226,
+     "segundos": 65.906,
+     "metricas": {
+      "filas": 10973623,
+      "parquet_bytes": 491418565
+     },
+     "error": null,
+     "pico_mb": 12039,
+     "total_s": 66.56
+    },
+    {
+     "arranque_s": 0.275,
+     "segundos": 68.588,
+     "metricas": {
+      "filas": 10973623,
+      "parquet_bytes": 491418565
+     },
+     "error": null,
+     "pico_mb": 13509,
+     "total_s": 69.27
+    },
+    {
+     "arranque_s": 0.274,
+     "segundos": 67.275,
+     "metricas": {
+      "filas": 10973623,
+      "parquet_bytes": 491418565
+     },
+     "error": null,
+     "pico_mb": 13339,
+     "total_s": 68.0
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-Diario.csv",
+   "bytes": 10071196885,
+   "escenario": "C",
+   "motor": "pandas-pyarrow",
+   "medidas": [
+    {
+     "arranque_s": 0.301,
+     "segundos": 53.649,
+     "metricas": {
+      "filas": 10973623,
+      "parquet_bytes": 491361512
+     },
+     "error": null,
+     "pico_mb": 12247,
+     "total_s": 54.52
+    },
+    {
+     "arranque_s": 0.312,
+     "segundos": 40.455,
+     "metricas": {
+      "filas": 10973623,
+      "parquet_bytes": 491361512
+     },
+     "error": null,
+     "pico_mb": 13307,
+     "total_s": 41.32
+    },
+    {
+     "arranque_s": 0.325,
+     "segundos": 43.032,
+     "metricas": {
+      "filas": 10973623,
+      "parquet_bytes": 491361512
+     },
+     "error": null,
+     "pico_mb": 15830,
+     "total_s": 43.93
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-Diario.csv",
+   "bytes": 10071196885,
+   "escenario": "C",
+   "motor": "polars",
+   "medidas": [
+    {
+     "arranque_s": 0.15,
+     "segundos": 2.37,
+     "metricas": {
+      "filas": 10973623,
+      "parquet_bytes": 337987532
+     },
+     "error": null,
+     "pico_mb": 2073,
+     "total_s": 2.6
+    },
+    {
+     "arranque_s": 0.053,
+     "segundos": 2.417,
+     "metricas": {
+      "filas": 10973623,
+      "parquet_bytes": 337987532
+     },
+     "error": null,
+     "pico_mb": 2098,
+     "total_s": 2.55
+    },
+    {
+     "arranque_s": 0.053,
+     "segundos": 2.297,
+     "metricas": {
+      "filas": 10973623,
+      "parquet_bytes": 337987532
+     },
+     "error": null,
+     "pico_mb": 2108,
+     "total_s": 2.42
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-Diario.csv",
+   "bytes": 10071196885,
+   "escenario": "C",
+   "motor": "duckdb",
+   "medidas": [
+    {
+     "arranque_s": 0.055,
+     "segundos": 4.52,
+     "metricas": {
+      "filas": 10973623,
+      "parquet_bytes": 452785274
+     },
+     "error": null,
+     "pico_mb": 6723,
+     "total_s": 4.66
+    },
+    {
+     "arranque_s": 0.1,
+     "segundos": 4.703,
+     "metricas": {
+      "filas": 10973623,
+      "parquet_bytes": 452785274
+     },
+     "error": null,
+     "pico_mb": 7086,
+     "total_s": 4.94
+    },
+    {
+     "arranque_s": 0.053,
+     "segundos": 4.992,
+     "metricas": {
+      "filas": 10973623,
+      "parquet_bytes": 452785274
+     },
+     "error": null,
+     "pico_mb": 7052,
+     "total_s": 5.15
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-Diario.csv",
+   "bytes": 10071196885,
+   "escenario": "C",
+   "motor": "pyspark",
+   "medidas": [
+    {
+     "arranque_s": 2.968,
+     "segundos": 12.342,
+     "metricas": {
+      "filas": 10973623,
+      "parquet_bytes": 457622989
+     },
+     "error": null,
+     "pico_mb": 4437,
+     "total_s": 15.88
+    },
+    {
+     "arranque_s": 1.988,
+     "segundos": 13.819,
+     "metricas": {
+      "filas": 10973623,
+      "parquet_bytes": 457622989
+     },
+     "error": null,
+     "pico_mb": 5360,
+     "total_s": 16.36
+    },
+    {
+     "arranque_s": 2.536,
+     "segundos": 13.518,
+     "metricas": {
+      "filas": 10973623,
+      "parquet_bytes": 457622989
+     },
+     "error": null,
+     "pico_mb": 5749,
+     "total_s": 16.6
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-Diario.csv",
+   "bytes": 10071196885,
+   "escenario": "D",
+   "motor": "pandas",
+   "medidas": [
+    {
+     "arranque_s": 0.261,
+     "segundos": 0.249,
+     "metricas": {
+      "grupos": 25,
+      "total": 252869221943.58
+     },
+     "error": null,
+     "pico_mb": 826,
+     "total_s": 0.63
+    },
+    {
+     "arranque_s": 0.152,
+     "segundos": 0.197,
+     "metricas": {
+      "grupos": 25,
+      "total": 252869221943.58
+     },
+     "error": null,
+     "pico_mb": 834,
+     "total_s": 0.4
+    },
+    {
+     "arranque_s": 0.151,
+     "segundos": 0.198,
+     "metricas": {
+      "grupos": 25,
+      "total": 252869221943.58
+     },
+     "error": null,
+     "pico_mb": 844,
+     "total_s": 0.41
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-Diario.csv",
+   "bytes": 10071196885,
+   "escenario": "D",
+   "motor": "pandas-pyarrow",
+   "medidas": [
+    {
+     "arranque_s": 0.155,
+     "segundos": 0.196,
+     "metricas": {
+      "grupos": 25,
+      "total": 252869221943.58
+     },
+     "error": null,
+     "pico_mb": 832,
+     "total_s": 0.41
+    },
+    {
+     "arranque_s": 0.153,
+     "segundos": 0.188,
+     "metricas": {
+      "grupos": 25,
+      "total": 252869221943.58
+     },
+     "error": null,
+     "pico_mb": 847,
+     "total_s": 0.41
+    },
+    {
+     "arranque_s": 0.154,
+     "segundos": 0.192,
+     "metricas": {
+      "grupos": 25,
+      "total": 252869221943.58
+     },
+     "error": null,
+     "pico_mb": 836,
+     "total_s": 0.4
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-Diario.csv",
+   "bytes": 10071196885,
+   "escenario": "D",
+   "motor": "polars",
+   "medidas": [
+    {
+     "arranque_s": 0.09,
+     "segundos": 0.025,
+     "metricas": {
+      "grupos": 25,
+      "total": 252869221943.58
+     },
+     "error": null,
+     "pico_mb": 192,
+     "total_s": 0.17
+    },
+    {
+     "arranque_s": 0.051,
+     "segundos": 0.013,
+     "metricas": {
+      "grupos": 25,
+      "total": 252869221943.58
+     },
+     "error": null,
+     "pico_mb": 52,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.051,
+     "segundos": 0.013,
+     "metricas": {
+      "grupos": 25,
+      "total": 252869221943.58
+     },
+     "error": null,
+     "pico_mb": 52,
+     "total_s": 0.12
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-Diario.csv",
+   "bytes": 10071196885,
+   "escenario": "D",
+   "motor": "duckdb",
+   "medidas": [
+    {
+     "arranque_s": 0.042,
+     "segundos": 0.028,
+     "metricas": {
+      "grupos": 25,
+      "total": 252869221943.58
+     },
+     "error": null,
+     "pico_mb": 49,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.034,
+     "segundos": 0.024,
+     "metricas": {
+      "grupos": 25,
+      "total": 252869221943.58
+     },
+     "error": null,
+     "pico_mb": 114,
+     "total_s": 0.12
+    },
+    {
+     "arranque_s": 0.033,
+     "segundos": 0.024,
+     "metricas": {
+      "grupos": 25,
+      "total": 252869221943.58
+     },
+     "error": null,
+     "pico_mb": 117,
+     "total_s": 0.12
+    }
+   ]
+  },
+  {
+   "archivo": "2026-Gasto-Diario.csv",
+   "bytes": 10071196885,
+   "escenario": "D",
+   "motor": "pyspark",
+   "medidas": [
+    {
+     "arranque_s": 2.481,
+     "segundos": 2.051,
+     "metricas": {
+      "grupos": 25,
+      "total": 252869221943.58
+     },
+     "error": null,
+     "pico_mb": 1320,
+     "total_s": 5.05
+    },
+    {
+     "arranque_s": 2.008,
+     "segundos": 1.877,
+     "metricas": {
+      "grupos": 25,
+      "total": 252869221943.58
+     },
+     "error": null,
+     "pico_mb": 1141,
+     "total_s": 4.43
+    },
+    {
+     "arranque_s": 2.024,
+     "segundos": 1.827,
+     "metricas": {
+      "grupos": 25,
+      "total": 252869221943.58
+     },
+     "error": null,
+     "pico_mb": 1108,
+     "total_s": 4.35
+    }
+   ]
+  }
+ ]
+}
