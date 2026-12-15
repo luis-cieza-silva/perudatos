@@ -45,7 +45,7 @@ Cada analista resuelve esto por su cuenta, con un script que deja de funcionar c
 | **Detecta lo que la fuente no avisa** | Convierte en errores claros, en español, los casos en que la fuente devuelve datos incompletos sin decirlo | La API del BCRP descarta en silencio las series de otra periodicidad; `bcrp.read` da un error que lo explica |
 | **Nada cambia en silencio** | Cada lectura resume lo que cambió en los datos. `changes()`, con los mismos argumentos que `read()`, lo detalla en cualquier fuente, y `raw=True` devuelve el original | `bcrp.changes("PN01273PM", 2026)` lista cada regla, por columna, con los valores que tocó |
 
-<img src="https://raw.githubusercontent.com/luis-cieza-silva/perudatos/main/assets/tiempo.svg" alt="Tiempo acumulado en 5 lecturas de 2026-Gasto-Diario.csv: 44 minutos con pd.read_csv(url), 9 minutos con mef.read(url)" width="100%">
+<img src="https://raw.githubusercontent.com/luis-cieza-silva/perudatos/main/assets/tiempo.svg?v=2026" alt="Tiempo acumulado en 5 lecturas de 2026-Gasto-Diario.csv: 44 minutos con pd.read_csv(url), 9 minutos con mef.read(url)" width="100%">
 
 Por dentro: Polars para leer y transformar, Parquet para la copia local, peticiones HTTP condicionales (`ETag` y `Last-Modified`) para saber si un archivo cambió y descargas por rangos para retomarlas. Las mediciones están en [BENCHMARKS.md](https://github.com/luis-cieza-silva/perudatos/blob/main/BENCHMARKS.md) y la arquitectura en [CONTRIBUTING.md](https://github.com/luis-cieza-silva/perudatos/blob/main/CONTRIBUTING.md#arquitectura).
 
