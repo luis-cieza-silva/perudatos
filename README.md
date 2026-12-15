@@ -24,7 +24,7 @@ inflacion = bcrp.read("PN01273PM", 2026)
 | `perudatos.mef` | Portal de Datos Abiertos del MEF | archivos CSV, desde su URL o desde tu disco | [guía del módulo MEF](https://github.com/luis-cieza-silva/perudatos/blob/main/guia/mef.md) |
 | `perudatos.bcrp` | API de estadísticas del BCRP | series diarias, mensuales, trimestrales y anuales, desde su código | [guía del módulo BCRP](https://github.com/luis-cieza-silva/perudatos/blob/main/guia/bcrp.md) |
 
-> **Estado: v0.3.0.** Incluye los módulos `perudatos.mef` y `perudatos.bcrp`; vendrán más fuentes. La API puede cambiar hasta la versión 1.0.
+> **Estado: v0.4.0.** Incluye los módulos `perudatos.mef` y `perudatos.bcrp`; vendrán más fuentes. La API puede cambiar hasta la versión 1.0.
 
 ## Por qué
 

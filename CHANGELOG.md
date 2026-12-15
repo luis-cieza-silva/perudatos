@@ -2,7 +2,7 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones según [Semantic Versioning](https://semver.org/lang/es/).
 
-## [Sin publicar]
+## [0.4.0] - 2026-12-15
 
 ### Agregado
 
@@ -60,7 +60,7 @@ Primera versión, con el módulo `perudatos.mef` para los CSV del Portal de Dato
 - Caché en Parquet en la carpeta de caché del sistema (`PERUDATOS_CACHE` la cambia), validado con `ETag` y `Last-Modified` en cada lectura y usable sin conexión.
 - Mensajes y errores en español.
 
-[Sin publicar]: https://github.com/luis-cieza-silva/perudatos/compare/v0.3.0...HEAD
+[0.4.0]: https://github.com/luis-cieza-silva/perudatos/releases/tag/v0.4.0
 [0.3.0]: https://github.com/luis-cieza-silva/perudatos/releases/tag/v0.3.0
 [0.2.0]: https://github.com/luis-cieza-silva/perudatos/releases/tag/v0.2.0
 [0.1.0]: https://github.com/luis-cieza-silva/perudatos/releases/tag/v0.1.0

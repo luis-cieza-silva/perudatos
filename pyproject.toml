@@ -1,6 +1,6 @@
 [project]
 name = "perudatos"
-version = "0.3.0"
+version = "0.4.0"
 description = "Los datos de las fuentes peruanas, listos para analizar, en una línea de Python: descarga una sola vez, lectura rápida de CSV de varios GB y tipos correctos por fuente."
 keywords = ["peru", "mef", "bcrp", "datos abiertos", "pandas", "polars"]
 readme = "README.md"

@@ -3,8 +3,8 @@ message: "Si usas perudatos en un trabajo, cítalo con estos datos."
 type: software
 title: perudatos
 abstract: "Paquete de Python que lee archivos y series de entidades públicas del Perú con los tipos correctos. Módulos: CSV del Portal de Datos Abiertos del MEF y series de la API de estadísticas del BCRP."
-version: 0.3.0
-date-released: 2026-12-11
+version: 0.4.0
+date-released: 2026-12-15
 license: MIT
 repository-code: "https://github.com/luis-cieza-silva/perudatos"
 url: "https://pypi.org/project/perudatos/"
